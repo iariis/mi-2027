@@ -1,0 +1,4066 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi 2027 — The year I start living</title>
+    <!-- Tipografías editoriales: Playfair Display + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        /* 1. Signature Burgundy (default) */
+        --sidebar-bg: #4a1525;
+        --sidebar-hover: rgba(255, 255, 255, 0.12);
+        --sidebar-text: #fdf6f8;
+        --sidebar-muted: rgba(253, 246, 248, 0.7);
+        --accent: #6d1d3b;
+        --accent-soft: #eed8df;
+        --accent-gold: #c8a262;
+        --page-bg: #faf5f2;
+        --page-bg-2: #f2e8e6;
+        --card-bg: rgba(255, 255, 255, 0.9);
+        --card-border: rgba(74, 21, 37, 0.1);
+        --text-main: #2a121b;
+        --text-muted: #6f5660;
+        --book-paper: #fffdfb;
+        --book-line: rgba(74, 21, 37, 0.08);
+        --shadow-soft: 0 12px 32px -12px rgba(74, 21, 37, 0.12);
+      }
+
+      /* 2. Sage Green */
+      [data-theme="sage"] {
+        --sidebar-bg: #354738;
+        --accent: #4e6b53;
+        --accent-soft: #dae4db;
+        --page-bg: #f6f8f5;
+        --page-bg-2: #ebf0e9;
+        --text-main: #1f2b21;
+        --text-muted: #5a6b5d;
+        --card-border: rgba(53, 71, 56, 0.12);
+      }
+      /* 3. Midnight Navy */
+      [data-theme="navy"] {
+        --sidebar-bg: #1b2845;
+        --accent: #2c4170;
+        --accent-soft: #d6deee;
+        --page-bg: #f4f6fa;
+        --page-bg-2: #e8edf5;
+        --text-main: #151e33;
+        --text-muted: #57637d;
+        --card-border: rgba(27, 40, 69, 0.12);
+      }
+      /* 4. Editorial Cream */
+      [data-theme="cream"] {
+        --sidebar-bg: #5b4a3f;
+        --accent: #7a6355;
+        --accent-soft: #eae1d7;
+        --page-bg: #faf7f2;
+        --page-bg-2: #f0eae0;
+        --text-main: #2e251f;
+        --text-muted: #6e6259;
+        --card-border: rgba(91, 74, 63, 0.12);
+      }
+      /* 5. Warm Espresso */
+      [data-theme="espresso"] {
+        --sidebar-bg: #2d1f1a;
+        --accent: #5c4033;
+        --accent-soft: #e6d8d0;
+        --page-bg: #f7f3f0;
+        --page-bg-2: #ede4de;
+        --text-main: #221713;
+        --text-muted: #6b564e;
+        --card-border: rgba(45, 31, 26, 0.12);
+      }
+      /* 6. Dusty Rose */
+      [data-theme="dusty-rose"] {
+        --sidebar-bg: #7a4b56;
+        --accent: #9e6472;
+        --accent-soft: #f3dfe4;
+        --page-bg: #fcf6f7;
+        --page-bg-2: #f4e6ea;
+        --text-main: #331c22;
+        --text-muted: #785961;
+        --card-border: rgba(122, 75, 86, 0.14);
+      }
+      /* 7. Terracotta */
+      [data-theme="terracotta"] {
+        --sidebar-bg: #8c3f2b;
+        --accent: #b3563e;
+        --accent-soft: #f2ddd6;
+        --page-bg: #fcf6f3;
+        --page-bg-2: #f5e8e2;
+        --text-main: #331811;
+        --text-muted: #7a584e;
+        --card-border: rgba(140, 63, 43, 0.14);
+      }
+      /* 8. Lavender Mist */
+      [data-theme="lavender"] {
+        --sidebar-bg: #4a3f6b;
+        --accent: #685994;
+        --accent-soft: #e4dff2;
+        --page-bg: #f8f7fc;
+        --page-bg-2: #eeebf7;
+        --text-main: #211c33;
+        --text-muted: #615b78;
+        --card-border: rgba(74, 63, 107, 0.13);
+      }
+      /* 9. Ocean Slate */
+      [data-theme="ocean"] {
+        --sidebar-bg: #23495d;
+        --accent: #356b87;
+        --accent-soft: #d7e8f0;
+        --page-bg: #f3f8fa;
+        --page-bg-2: #e4eff4;
+        --text-main: #132833;
+        --text-muted: #506c7a;
+        --card-border: rgba(35, 73, 93, 0.13);
+      }
+      /* 10. Forest Pine */
+      [data-theme="forest"] {
+        --sidebar-bg: #1f3b2c;
+        --accent: #2f5c44;
+        --accent-soft: #d5e6dc;
+        --page-bg: #f3f7f4;
+        --page-bg-2: #e5efe9;
+        --text-main: #13261c;
+        --text-muted: #4e6b5b;
+        --card-border: rgba(31, 59, 44, 0.13);
+      }
+
+      /* Dark Mode override */
+      [data-dark="true"] {
+        --page-bg: #151113;
+        --page-bg-2: #1e171b;
+        --card-bg: rgba(32, 24, 28, 0.92);
+        --card-border: rgba(255, 255, 255, 0.09);
+        --text-main: #f6eef1;
+        --text-muted: #bba8b0;
+        --book-paper: #221a1e;
+        --book-line: rgba(255, 255, 255, 0.08);
+        --shadow-soft: 0 16px 40px -12px rgba(0, 0, 0, 0.45);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: radial-gradient(
+          circle at top right,
+          var(--page-bg-2),
+          var(--page-bg) 55%
+        );
+        color: var(--text-main);
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      .font-serif-ed {
+        font-family: "Playfair Display", Georgia, serif;
+      }
+
+      .sidebar {
+        background: linear-gradient(
+          180deg,
+          var(--sidebar-bg) 0%,
+          color-mix(in srgb, var(--sidebar-bg) 86%, #000) 100%
+        );
+        color: var(--sidebar-text);
+      }
+      .nav-item {
+        transition: all 0.18s ease;
+        border-radius: 9999px;
+      }
+      .nav-item:hover {
+        background: var(--sidebar-hover);
+      }
+      .nav-item.active {
+        background: #ffffff;
+        color: var(--sidebar-bg);
+        font-weight: 600;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+      }
+      .glass-card {
+        background: var(--card-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--card-border);
+        box-shadow: var(--shadow-soft);
+        border-radius: 22px;
+      }
+      .btn-accent {
+        background: var(--sidebar-bg);
+        color: #fff;
+        transition:
+          transform 0.15s ease,
+          opacity 0.15s ease;
+      }
+      .btn-accent:hover {
+        opacity: 0.92;
+        transform: translateY(-1px);
+      }
+      .pill-btn {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        transition: all 0.16s ease;
+      }
+      .pill-btn:hover {
+        border-color: var(--accent);
+        transform: translateY(-1px);
+      }
+
+      /* Carpetas visuales Q1-Q4 */
+      .folder-card {
+        position: relative;
+        border-radius: 0 18px 18px 18px;
+        box-shadow: 0 14px 28px -12px rgba(30, 8, 16, 0.35);
+        transition:
+          transform 0.22s ease,
+          box-shadow 0.22s ease;
+        overflow: hidden;
+      }
+      .folder-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 22px 38px -14px rgba(30, 8, 16, 0.45);
+      }
+      .folder-tab {
+        display: inline-block;
+        height: 16px;
+        width: 44%;
+        border-radius: 12px 14px 0 0;
+        margin-bottom: -1px;
+      }
+      .pat-q1 {
+        background-color: #f4ede4;
+        background-image: repeating-linear-gradient(
+          128deg,
+          #1e1418 0px,
+          #1e1418 10px,
+          transparent 10px,
+          transparent 22px,
+          #2a1920 22px,
+          #2a1920 29px,
+          transparent 29px,
+          transparent 43px
+        );
+      }
+      .pat-q2 {
+        background-image: repeating-linear-gradient(
+          90deg,
+          #3f4f32 0px,
+          #3f4f32 8px,
+          #e9e1d2 8px,
+          #e9e1d2 12px,
+          #5b1c31 12px,
+          #5b1c31 20px,
+          #8a9648 20px,
+          #8a9648 26px,
+          #2c1820 26px,
+          #2c1820 30px,
+          #e9e1d2 30px,
+          #e9e1d2 33px
+        );
+      }
+      .pat-q3 {
+        background-color: #4a0e1b;
+        background-image:
+          linear-gradient(30deg, rgba(0, 0, 0, 0.42) 2px, transparent 2px),
+          linear-gradient(150deg, rgba(0, 0, 0, 0.38) 2px, transparent 2px),
+          radial-gradient(
+            ellipse at center,
+            rgba(160, 42, 68, 0.45) 0%,
+            rgba(45, 5, 14, 0.85) 100%
+          );
+        background-size:
+          28px 20px,
+          28px 20px,
+          28px 20px;
+      }
+      .pat-q4 {
+        background-color: #361022;
+        background-image:
+          radial-gradient(
+            circle at 20% 30%,
+            rgba(196, 158, 72, 0.48) 0%,
+            transparent 26%
+          ),
+          radial-gradient(
+            circle at 75% 25%,
+            rgba(145, 58, 96, 0.55) 0%,
+            transparent 28%
+          ),
+          radial-gradient(
+            circle at 45% 75%,
+            rgba(196, 158, 72, 0.42) 0%,
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at 82% 78%,
+            rgba(112, 34, 70, 0.65) 0%,
+            transparent 28%
+          ),
+          radial-gradient(
+            circle at 12% 82%,
+            rgba(164, 130, 58, 0.35) 0%,
+            transparent 24%
+          );
+      }
+
+      /* Libro abierto + animación de pasar página */
+      .book-wrapper {
+        perspective: 1600px;
+      }
+      .book-shell {
+        background: var(--book-paper);
+        border-radius: 20px;
+        border: 1px solid var(--card-border);
+        box-shadow:
+          0 20px 50px -15px rgba(74, 21, 37, 0.22),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+        position: relative;
+        transform-origin: center center;
+        transition:
+          transform 0.35s ease,
+          opacity 0.35s ease;
+      }
+      .book-flip-next {
+        animation: flipNext 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .book-flip-prev {
+        animation: flipPrev 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      @keyframes flipNext {
+        0% {
+          opacity: 0.4;
+          transform: rotateY(-12deg) translateX(18px) scale(0.985);
+        }
+        100% {
+          opacity: 1;
+          transform: rotateY(0deg) translateX(0) scale(1);
+        }
+      }
+      @keyframes flipPrev {
+        0% {
+          opacity: 0.4;
+          transform: rotateY(12deg) translateX(-18px) scale(0.985);
+        }
+        100% {
+          opacity: 1;
+          transform: rotateY(0deg) translateX(0) scale(1);
+        }
+      }
+      .book-spine {
+        background: linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.06) 0%,
+          rgba(0, 0, 0, 0.01) 45%,
+          rgba(0, 0, 0, 0.08) 50%,
+          rgba(0, 0, 0, 0.01) 55%,
+          rgba(0, 0, 0, 0.05) 100%
+        );
+      }
+      .book-lined {
+        background-image: repeating-linear-gradient(
+          to bottom,
+          transparent,
+          transparent 31px,
+          var(--book-line) 31px,
+          var(--book-line) 32px
+        );
+        line-height: 32px;
+      }
+
+      /* Animación avión */
+      .dash-flow {
+        stroke-dasharray: 5 5;
+        animation: dashMove 12s linear infinite;
+      }
+      @keyframes dashMove {
+        to {
+          stroke-dashoffset: -100;
+        }
+      }
+      .paused-anim .dash-flow {
+        animation-play-state: paused;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .fade-in {
+        animation: fadeIn 0.25s ease forwards;
+      }
+
+      .modal-backdrop {
+        background: rgba(24, 10, 16, 0.48);
+        backdrop-filter: blur(4px);
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(74, 21, 37, 0.22);
+        border-radius: 99px;
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <!-- ==================== 1. PANTALLA DE INTRO / CARPETAS (MI 2027) ==================== -->
+    <div
+      id="introScreen"
+      class="min-h-screen flex flex-col justify-between p-6 sm:p-10 lg:p-14 max-w-[1320px] mx-auto"
+    >
+      <div class="flex justify-end">
+        <button
+          onclick="toggleDarkModeQuick()"
+          class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5"
+          title="Modo claro / oscuro"
+        >
+          <span>🌙</span><span class="hidden sm:inline">Tema oscuro</span>
+        </button>
+      </div>
+
+      <div class="my-auto space-y-10 py-6">
+        <div class="text-center max-w-2xl mx-auto space-y-3">
+          <span
+            class="text-xs uppercase tracking-[0.22em] font-semibold px-3.5 py-1 rounded-full"
+            style="background: var(--accent-soft); color: var(--sidebar-bg)"
+          >
+            2027 · The year I start living
+          </span>
+          <h1
+            class="font-serif-ed text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight"
+            style="color: var(--sidebar-bg)"
+          >
+            Mi 2027
+          </h1>
+          <p
+            class="text-sm sm:text-base leading-relaxed"
+            style="color: var(--text-muted)"
+          >
+            Construir una vida más independiente, saludable, creativa, curiosa y
+            llena de experiencias.
+          </p>
+        </div>
+
+        <!-- 4 Carpetas visuales de los trimestres -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Q1 -->
+          <div class="flex flex-col">
+            <div
+              class="folder-tab pat-q1 border border-b-0 border-black/10"
+            ></div>
+            <div
+              class="folder-card pat-q1 p-5 flex-1 flex flex-col justify-between min-h-[250px] border border-black/10"
+            >
+              <div
+                class="bg-[#231218]/92 text-white rounded-xl px-4 py-3 backdrop-blur-sm"
+              >
+                <div class="font-serif-ed italic text-2xl font-semibold">
+                  Q1
+                </div>
+                <div class="text-xs font-medium mt-0.5">
+                  Construir mis bases
+                </div>
+                <div class="text-[10px] opacity-80 mt-1 leading-snug">
+                  Recuperar energía, ordenar mi vida, establecer hábitos y
+                  explorar intereses.
+                </div>
+              </div>
+              <div
+                class="mt-4 space-y-1.5 bg-[#231218]/88 rounded-xl p-3 backdrop-blur-sm text-white"
+              >
+                <button
+                  onclick="enterMonth(0)"
+                  class="w-full text-left text-xs font-semibold py-1.5 px-2.5 rounded-lg hover:bg-white/15 flex items-center justify-between transition"
+                >
+                  <span>ENERO</span
+                  ><span class="text-[10px] opacity-75">Reinicio</span>
+                </button>
+                <button
+                  onclick="enterMonth(1)"
+                  class="w-full text-left text-xs font-semibold py-1.5 px-2.5 rounded-lg hover:bg-white/15 flex items-center justify-between transition"
+                >
+                  <span>FEBRERO</span
+                  ><span class="text-[10px] opacity-75">Descubrimiento</span>
+                </button>
+                <button
+                  onclick="enterMonth(2)"
+                  class="w-full text-left text-xs font-semibold py-1.5 px-2.5 rounded-lg hover:bg-white/15 flex items-center justify-between transition"
+                >
+                  <span>MARZO</span
+                  ><span class="text-[10px] opacity-75"
+                    >Primeros resultados</span
+                  >
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="flex flex-col">
+            <div
+              class="folder-tab pat-q2 border border-b-0 border-black/10"
+            ></div>
+            <div
+              class="folder-card pat-q2 p-5 flex-1 flex flex-col justify-between min-h-[250px] border border-black/10"
+            >
+              <div
+                class="bg-[#231218]/92 text-white rounded-xl px-4 py-3 backdrop-blur-sm"
+              >
+                <div class="font-serif-ed italic text-2xl font-semibold">
+                  Q2
+                </div>
+                <div class="text-xs font-medium mt-0.5">
+                  Explorar y desarrollar
+                </div>
+                <div class="text-[10px] opacity-80 mt-1 leading-snug">
+                  Profundizar actividades, desarrollar habilidades y ampliar
+                  oportunidades.
+                </div>
+              </div>
+              <div
+                class="mt-4 space-y-1.5 bg-[#231218]/88 rounded-xl p-3 backdrop-blur-sm text-white"
+              >
+                <button
+                  onclick="enterMonth(3)"
+                  class="w-full text-left text-xs font-semibold py-1.5 px-2.5 rounded-lg hover:bg-white/15 flex items-center justify-between transition"
+                >
+                  <span>ABRIL</span
+                  ><span class="text-[10px] opacity-75">Formación</span>
+                </button>
+                <button
+                  onclick="enterMonth(4)"
+                  class="w-full text-left text-xs font-semibold py-1.5 px-2.5 rounded-lg hover:bg-white/15 flex items-center justify-between transition"
+                >
+                  <span>MAYO</span
+                  ><span class="text-[10px] opacity-75">Expresión</span>
+                </button>
+                <button
+                  onclick="enterMonth(5)"
+                  class="w-full text-left text-xs font-semibold py-1.5 px-2.5 rounded-lg hover:bg-white/15 flex items-center justify-between transition"
+                >
+                  <span>JUNIO</span
+                  ><span class="text-[10px] opacity-75">Independencia</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="flex flex-col">
+            <div
+              class="folder-tab pat-q3 border border-b-0 border-black/20"
+            ></div>
+            <div
+              class="folder-card pat-q3 p-5 flex-1 flex flex-col justify-between min-h-[250px] border border-black/20"
+            >
+              <div
+                class="bg-[#1C060C]/80 text-white rounded-xl px-4 py-3 backdrop-blur-sm"
+              >
+                <div class="font-serif-ed italic text-2xl font-semibold">
+                  Q3
+                </div>
+                <div class="text-xs font-medium mt-0.5">Animarme a vivir</div>
+                <div class="text-[10px] opacity-80 mt-1 leading-snug">
+                  Salir de mi zona de confort, crear proyectos y viajar si es
+                  posible.
+                </div>
+              </div>
+              <div
+                class="mt-4 space-y-1.5 bg-[#1C060C]/80 rounded-xl p-3 backdrop-blur-sm text-white"
+              >
+                <button
+                  onclick="enterMonth(6)"
+                  class="w-full text-left text-xs font-semibold py-1.5 px-2.5 rounded-lg hover:bg-white/15 flex items-center justify-between transition"
+                >
+                  <span>JULIO</span
+                  ><span class="text-[10px] opacity-75">Expansión</span>
+                </button>
+                <button
+                  onclick="enterMonth(7)"
+                  class="w-full text-left text-xs font-semibold py-1.5 px-2.5 rounded-lg hover:bg-white/15 flex items-center justify-between transition"
+                >
+                  <span>AGOSTO</span
+                  ><span class="text-[10px] opacity-75">Proyecto personal</span>
+                </button>
+                <button
+                  onclick="enterMonth(8)"
+                  class="w-full text-left text-xs font-semibold py-1.5 px-2.5 rounded-lg hover:bg-white/15 flex items-center justify-between transition"
+                >
+                  <span>SEPTIEMBRE</span
+                  ><span class="text-[10px] opacity-75">Oportunidades</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="flex flex-col">
+            <div
+              class="folder-tab pat-q4 border border-b-0 border-black/20"
+            ></div>
+            <div
+              class="folder-card pat-q4 p-5 flex-1 flex flex-col justify-between min-h-[250px] border border-black/20"
+            >
+              <div
+                class="bg-[#1F0812]/82 text-white rounded-xl px-4 py-3 backdrop-blur-sm"
+              >
+                <div class="font-serif-ed italic text-2xl font-semibold">
+                  Q4
+                </div>
+                <div class="text-xs font-medium mt-0.5">
+                  Consolidar mi nueva vida
+                </div>
+                <div class="text-[10px] opacity-80 mt-1 leading-snug">
+                  Fortalecer lo que funcionó, cerrar ciclos y evaluar próximos
+                  pasos.
+                </div>
+              </div>
+              <div
+                class="mt-4 space-y-1.5 bg-[#1F0812]/82 rounded-xl p-3 backdrop-blur-sm text-white"
+              >
+                <button
+                  onclick="enterMonth(9)"
+                  class="w-full text-left text-xs font-semibold py-1.5 px-2.5 rounded-lg hover:bg-white/15 flex items-center justify-between transition"
+                >
+                  <span>OCTUBRE</span
+                  ><span class="text-[10px] opacity-75">Consolidación</span>
+                </button>
+                <button
+                  onclick="enterMonth(10)"
+                  class="w-full text-left text-xs font-semibold py-1.5 px-2.5 rounded-lg hover:bg-white/15 flex items-center justify-between transition"
+                >
+                  <span>NOVIEMBRE</span
+                  ><span class="text-[10px] opacity-75">Proyección</span>
+                </button>
+                <button
+                  onclick="enterMonth(11)"
+                  class="w-full text-left text-xs font-semibold py-1.5 px-2.5 rounded-lg hover:bg-white/15 flex items-center justify-between transition"
+                >
+                  <span>DICIEMBRE</span
+                  ><span class="text-[10px] opacity-75">Cierre</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center text-xs" style="color: var(--text-muted)">
+        Tocá cualquier mes para abrir tu agenda Hobonichi + Tiny Experiments •
+        Todo se guarda automáticamente.
+      </div>
+    </div>
+
+    <!-- ==================== 2. APLICACIÓN PRINCIPAL ==================== -->
+    <div id="appShell" class="hidden">
+      <!-- Barra superior móvil -->
+      <header
+        class="lg:hidden sticky top-0 z-40 flex items-center justify-between px-4 py-3 sidebar shadow-md"
+      >
+        <div>
+          <div
+            id="mobileMonthTitle"
+            class="font-serif-ed text-lg font-semibold leading-tight"
+          >
+            Enero
+          </div>
+          <div id="mobileMonthFocus" class="text-[11px] opacity-75">
+            Reinicio
+          </div>
+        </div>
+        <button
+          id="mobileMenuBtn"
+          class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white"
+          aria-label="Abrir menú"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+      </header>
+
+      <div class="flex min-h-screen">
+        <div
+          id="sidebarOverlay"
+          class="fixed inset-0 bg-black/40 z-40 hidden lg:hidden"
+        ></div>
+
+        <!-- SIDEBAR -->
+        <aside
+          id="sidebar"
+          class="sidebar fixed lg:sticky top-0 left-0 z-50 h-screen w-72 shrink-0 flex flex-col p-5 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 overflow-y-auto"
+        >
+          <div class="flex items-start justify-between mb-6 px-1">
+            <div>
+              <h1
+                id="sidebarMonthTitle"
+                class="font-serif-ed text-3xl font-semibold tracking-tight"
+              >
+                Enero
+              </h1>
+              <p
+                id="sidebarMonthFocus"
+                class="text-xs mt-0.5 italic"
+                style="color: var(--sidebar-muted)"
+              >
+                Reinicio
+              </p>
+            </div>
+            <button
+              id="closeMobileMenu"
+              class="lg:hidden p-1.5 rounded-lg bg-white/10 text-white"
+            >
+              ✕
+            </button>
+          </div>
+
+          <nav class="space-y-1 flex-1 text-sm">
+            <button
+              data-view="day"
+              class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 text-left"
+            >
+              <span>☀</span><span id="navDayLabel">Lunes 28</span>
+            </button>
+            <button
+              data-view="weekly"
+              class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 text-left"
+            >
+              <span>▤</span><span>Semana</span>
+            </button>
+            <button
+              data-view="calendar"
+              class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 text-left"
+            >
+              <span>▦</span><span>Calendario mensual</span>
+            </button>
+
+            <div class="pt-4 space-y-1">
+              <button
+                data-view="study"
+                class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 text-left"
+              >
+                <span>🎓</span><span>Estudio</span>
+              </button>
+              <button
+                data-view="work"
+                class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 text-left"
+              >
+                <span>💼</span><span>Trabajo</span>
+              </button>
+            </div>
+
+            <div class="pt-4 space-y-1">
+              <button
+                data-view="travels"
+                class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 text-left"
+              >
+                <span>✈</span><span>Mis Viajes</span>
+              </button>
+              <button
+                data-view="finances"
+                class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 text-left"
+              >
+                <span>$</span><span>Finanzas (6 Frascos)</span>
+              </button>
+            </div>
+          </nav>
+
+          <div class="pt-4 mt-4 border-t border-white/15 space-y-1 text-sm">
+            <button
+              data-view="settings"
+              class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 text-left"
+            >
+              <span>⚙</span><span>Configuración</span>
+            </button>
+            <button
+              onclick="backToIntro()"
+              class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 text-left opacity-85 hover:opacity-100"
+            >
+              <span>←</span><span>Volver a Mi 2027</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main
+          class="flex-1 min-w-0 p-4 sm:p-6 lg:p-9 max-w-[1380px] mx-auto w-full"
+        >
+          <!-- Barra superior limpia (solo Sync Google Calendar + Modo oscuro) -->
+          <div class="flex items-center justify-end gap-2 mb-5">
+            <button
+              onclick="openIcsHelpModal()"
+              class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium inline-flex items-center gap-1.5"
+            >
+              <span>⇄</span><span>Sync Google Calendar</span>
+            </button>
+            <button
+              onclick="toggleDarkModeQuick()"
+              class="pill-btn w-8 h-8 rounded-full text-xs flex items-center justify-center"
+              title="Modo claro / oscuro"
+            >
+              🌙
+            </button>
+          </div>
+
+          <!-- ======================== VISTA DEL DÍA ======================== -->
+          <section id="view-day" class="view-section fade-in space-y-6">
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
+              <div
+                class="xl:col-span-7 flex flex-col justify-center py-1 space-y-3"
+              >
+                <div>
+                  <h2
+                    id="dayGreeting"
+                    class="font-serif-ed text-4xl sm:text-5xl font-medium italic tracking-tight"
+                  >
+                    Buenas tardes,
+                    <span class="not-italic font-semibold">Iara</span>
+                  </h2>
+                  <p
+                    id="monthGoalSummary"
+                    class="text-sm mt-2"
+                    style="color: var(--text-muted)"
+                  ></p>
+                </div>
+                <!-- Selector rápido de día -->
+                <div
+                  class="inline-flex items-center gap-2 glass-card px-2 py-1.5 w-fit"
+                >
+                  <button
+                    onclick="shiftSelectedDay(-1)"
+                    class="pill-btn w-8 h-8 rounded-full text-sm font-bold flex items-center justify-center"
+                  >
+                    ‹
+                  </button>
+                  <span
+                    id="selectedDayBadge"
+                    class="font-serif-ed text-base font-semibold px-3 min-w-[155px] text-center"
+                    >Lunes 28</span
+                  >
+                  <button
+                    onclick="shiftSelectedDay(1)"
+                    class="pill-btn w-8 h-8 rounded-full text-sm font-bold flex items-center justify-center"
+                  >
+                    ›
+                  </button>
+                </div>
+              </div>
+
+              <!-- Frase Personalizable -->
+              <div
+                class="xl:col-span-5 rounded-2xl p-5 text-white flex flex-col justify-between shadow-lg relative overflow-hidden"
+                style="
+                  background: linear-gradient(
+                    135deg,
+                    var(--sidebar-bg),
+                    var(--accent)
+                  );
+                "
+              >
+                <div
+                  class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10"
+                ></div>
+                <p
+                  id="quoteText"
+                  class="font-serif-ed italic text-lg leading-snug relative z-10"
+                ></p>
+                <div
+                  class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-white/15 relative z-10"
+                >
+                  <span class="text-[11px] uppercase tracking-wider opacity-80"
+                    >Frase personal</span
+                  >
+                  <div class="flex items-center gap-2">
+                    <button
+                      onclick="openQuoteModal()"
+                      class="text-xs bg-white/15 hover:bg-white/25 px-3 py-1 rounded-full font-medium transition"
+                    >
+                      ✎ Escribir mi frase
+                    </button>
+                    <button
+                      onclick="nextQuote()"
+                      class="text-xs underline underline-offset-4 font-medium hover:opacity-80"
+                    >
+                      Otra
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Acciones rápidas -->
+            <div class="flex flex-wrap gap-2">
+              <button
+                onclick="navigateTo('weekly')"
+                class="pill-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1.5"
+              >
+                ▤ Ver semana
+              </button>
+              <button
+                onclick="focusQuickTask()"
+                class="pill-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1.5"
+              >
+                ☑ Tarea
+              </button>
+              <button
+                onclick="openEventModal()"
+                class="pill-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1.5"
+              >
+                📅 Evento
+              </button>
+              <button
+                onclick="openFinanceModal('expense')"
+                class="pill-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1.5"
+              >
+                $ Gasto
+              </button>
+              <button
+                onclick="openPactModal()"
+                class="pill-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1.5"
+              >
+                ✧ Nuevo Pacto
+              </button>
+            </div>
+
+            <!-- Tiny Experiments integrado en el día (Pacto activo del ciclo) -->
+            <div
+              id="activePactBanner"
+              class="glass-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4"
+              style="border-left-color: var(--sidebar-bg)"
+            ></div>
+
+            <!-- Fila 1: Hábitos de hoy + Checklist de hoy + Calendario hoy -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <!-- Tracker de Hábitos de Hoy -->
+              <div
+                class="lg:col-span-5 glass-card p-5 flex flex-col justify-between space-y-3"
+              >
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-serif-ed text-xl font-semibold">
+                      Hábitos de hoy
+                    </h3>
+                    <span
+                      id="habitsTodayBadge"
+                      class="text-xs px-2.5 py-0.5 rounded-full font-medium"
+                      style="
+                        background: var(--accent-soft);
+                        color: var(--sidebar-bg);
+                      "
+                      >0/0</span
+                    >
+                  </div>
+                  <div
+                    id="todayHabitsList"
+                    class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-64 overflow-y-auto pr-1"
+                  ></div>
+                </div>
+                <p
+                  class="text-[11px] pt-2 border-t"
+                  style="
+                    border-color: var(--card-border);
+                    color: var(--text-muted);
+                  "
+                >
+                  Se sincroniza automáticamente con tu tabla semanal.
+                </p>
+              </div>
+
+              <!-- Checklist de hoy (conectado con Estudio) -->
+              <div
+                class="lg:col-span-4 glass-card p-5 flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-serif-ed text-xl font-semibold">
+                      Checklist de hoy
+                    </h3>
+                    <span
+                      id="tasksCountBadge"
+                      class="text-xs px-2.5 py-0.5 rounded-full"
+                      style="
+                        background: var(--accent-soft);
+                        color: var(--sidebar-bg);
+                      "
+                      >0/0</span
+                    >
+                  </div>
+                  <div
+                    id="dayTasksList"
+                    class="space-y-2 max-h-56 overflow-y-auto pr-1"
+                  ></div>
+                </div>
+                <form onsubmit="addQuickTask(event)" class="mt-4 flex gap-2">
+                  <input
+                    id="quickTaskInput"
+                    type="text"
+                    placeholder="Agregar tarea para hoy..."
+                    class="flex-1 min-w-0 px-3.5 py-2 rounded-xl text-xs border bg-transparent focus:outline-none"
+                    style="border-color: var(--card-border)"
+                  />
+                  <button
+                    type="submit"
+                    class="btn-accent px-3.5 py-2 rounded-xl text-sm font-semibold"
+                  >
+                    +
+                  </button>
+                </form>
+              </div>
+
+              <!-- En el calendario hoy -->
+              <div
+                class="lg:col-span-3 glass-card p-5 flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-serif-ed text-xl font-semibold">
+                      Calendario
+                    </h3>
+                    <button
+                      onclick="navigateTo('calendar')"
+                      class="text-xs underline underline-offset-4"
+                      style="color: var(--accent)"
+                    >
+                      Abrir
+                    </button>
+                  </div>
+                  <div id="dayEventsList" class="space-y-2 text-sm"></div>
+                </div>
+                <button
+                  onclick="openEventModal()"
+                  class="mt-4 w-full py-2 rounded-xl text-xs font-semibold border border-dashed transition hover:opacity-80"
+                  style="border-color: var(--accent); color: var(--accent)"
+                >
+                  + Agregar evento
+                </button>
+              </div>
+            </div>
+
+            <!-- Fila 2: Mood & Energía + Agua (1 L) + Notas del día -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <!-- Mood y Energía -->
+              <div class="glass-card p-5 space-y-4">
+                <h3 class="font-serif-ed text-xl font-semibold">Mood de hoy</h3>
+                <div class="grid grid-cols-5 gap-1.5" id="dayMoodButtons"></div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="font-semibold">Energía</span>
+                    <span id="dayEnergyLabel" style="color: var(--accent)"
+                      >3 / 5</span
+                    >
+                  </div>
+                  <div
+                    class="grid grid-cols-5 gap-1.5"
+                    id="dayEnergyBars"
+                  ></div>
+                </div>
+              </div>
+
+              <!-- Agua adaptada a botella de 1 L -->
+              <div class="glass-card p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <h3 class="font-serif-ed text-xl font-semibold">
+                      Agua (botella 1 L)
+                    </h3>
+                    <select
+                      id="waterGoalSelect"
+                      onchange="setWaterGoal(this.value)"
+                      class="text-[11px] bg-transparent border rounded-lg px-2 py-0.5"
+                      style="border-color: var(--card-border)"
+                    >
+                      <option value="2">Meta: 2 L</option>
+                      <option value="2.5">Meta: 2.5 L</option>
+                      <option value="3">Meta: 3 L</option>
+                    </select>
+                  </div>
+                  <div class="flex items-center gap-4 my-2">
+                    <div
+                      class="w-14 h-24 relative rounded-b-2xl rounded-t-md border-2 overflow-hidden shrink-0"
+                      style="border-color: var(--accent)"
+                    >
+                      <div
+                        id="waterLevelBar"
+                        class="absolute bottom-0 left-0 right-0 transition-all duration-300"
+                        style="
+                          height: 0%;
+                          background: linear-gradient(180deg, #91b8c9, #4f849c);
+                        "
+                      ></div>
+                    </div>
+                    <div class="space-y-1.5">
+                      <div class="font-serif-ed text-3xl font-semibold">
+                        <span id="waterLitersText">0.0</span>
+                        <span class="text-sm font-normal opacity-60">L</span>
+                      </div>
+                      <p
+                        id="waterSubtitle"
+                        class="text-[11px]"
+                        style="color: var(--text-muted)"
+                      >
+                        Faltan 2.0 L
+                      </p>
+                      <div class="flex flex-wrap gap-1.5 pt-1">
+                        <button
+                          onclick="changeWater(0.5)"
+                          class="btn-accent px-2.5 py-1 rounded-full text-[11px] font-semibold"
+                        >
+                          +0.5 L
+                        </button>
+                        <button
+                          onclick="changeWater(1)"
+                          class="btn-accent px-2.5 py-1 rounded-full text-[11px] font-semibold"
+                        >
+                          +1 L
+                        </button>
+                        <button
+                          onclick="changeWater(-0.5)"
+                          class="pill-btn px-2.5 py-1 rounded-full text-[11px] font-bold"
+                        >
+                          −0.5
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Notas del día -->
+              <div class="glass-card p-5 flex flex-col">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="font-serif-ed text-xl font-semibold">
+                    Notas del día
+                  </h3>
+                  <span class="text-[10px] opacity-65">Auto-guardado</span>
+                </div>
+                <textarea
+                  id="dayNotesInput"
+                  rows="4"
+                  placeholder="¿Cómo me sentí? ¿Qué disfruté? ¿Qué aprendí?"
+                  class="w-full flex-1 p-3 rounded-xl border bg-transparent text-xs focus:outline-none book-lined"
+                  style="border-color: var(--card-border)"
+                  oninput="saveDayNotes(this.value)"
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- Fila 3: Tracker de Sueño automático con gráfico SVG -->
+            <div class="glass-card p-5 sm:p-6">
+              <div
+                class="flex flex-wrap items-center justify-between gap-2 mb-4"
+              >
+                <div>
+                  <h3 class="font-serif-ed text-xl font-semibold">
+                    Tracker de sueño
+                  </h3>
+                  <p class="text-xs" style="color: var(--text-muted)">
+                    Ingresá cuándo te acostaste, cuántos minutos tardás en
+                    dormirte y cuándo despertaste.
+                  </p>
+                </div>
+                <div
+                  id="sleepCalculatedBadge"
+                  class="font-serif-ed text-2xl font-bold px-4 py-1 rounded-full"
+                  style="
+                    background: var(--accent-soft);
+                    color: var(--sidebar-bg);
+                  "
+                >
+                  0.0 h
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div
+                  class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"
+                >
+                  <div>
+                    <label class="font-semibold block mb-1">Me acosté</label>
+                    <input
+                      id="sleepBedTime"
+                      type="time"
+                      value="23:30"
+                      class="w-full px-3 py-2 rounded-xl border bg-transparent"
+                      style="border-color: var(--card-border)"
+                      onchange="updateSleepEntry()"
+                    />
+                  </div>
+                  <div>
+                    <label class="font-semibold block mb-1">Me dormí en</label>
+                    <select
+                      id="sleepFallDelay"
+                      class="w-full px-3 py-2 rounded-xl border bg-transparent"
+                      style="border-color: var(--card-border)"
+                      onchange="updateSleepEntry()"
+                    >
+                      <option value="0">0 min</option>
+                      <option value="15" selected>15 min</option>
+                      <option value="20">20 min</option>
+                      <option value="30">30 min</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="font-semibold block mb-1">Desperté</label>
+                    <input
+                      id="sleepWakeTime"
+                      type="time"
+                      value="08:00"
+                      class="w-full px-3 py-2 rounded-xl border bg-transparent"
+                      style="border-color: var(--card-border)"
+                      onchange="updateSleepEntry()"
+                    />
+                  </div>
+                </div>
+
+                <!-- Gráfico SVG automático últimos 7 días -->
+                <div class="lg:col-span-7">
+                  <div
+                    class="flex items-center justify-between text-[11px] mb-1"
+                    style="color: var(--text-muted)"
+                  >
+                    <span>Últimos 7 días</span>
+                    <span>Objetivo: 8–10 h</span>
+                  </div>
+                  <svg
+                    id="sleepChartSvg"
+                    viewBox="0 0 420 120"
+                    class="w-full h-32"
+                  ></svg>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ======================== VISTA: SEMANA (LIBRO ABIERTO) ======================== -->
+          <section
+            id="view-weekly"
+            class="view-section hidden fade-in space-y-5"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold">
+                Semana
+              </h2>
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  onclick="openEventModal()"
+                  class="btn-accent px-4 py-2 rounded-full text-xs font-semibold"
+                >
+                  + Evento
+                </button>
+                <button
+                  onclick="exportToICS()"
+                  class="pill-btn px-3.5 py-2 rounded-full text-xs font-medium"
+                >
+                  Exportar .ics
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button
+                onclick="shiftWeek(-1)"
+                class="pill-btn w-9 h-9 rounded-full flex items-center justify-center font-bold"
+              >
+                ‹
+              </button>
+              <span
+                id="weekLabel"
+                class="font-serif-ed text-lg font-medium min-w-[230px] text-center"
+                >Semana 1</span
+              >
+              <button
+                onclick="shiftWeek(1)"
+                class="pill-btn w-9 h-9 rounded-full flex items-center justify-center font-bold"
+              >
+                ›
+              </button>
+            </div>
+
+            <div class="book-wrapper">
+              <div
+                id="weeklyBookShell"
+                class="book-shell grid grid-cols-1 lg:grid-cols-2 overflow-hidden relative"
+              >
+                <div
+                  class="hidden lg:block absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-8 book-spine pointer-events-none z-10"
+                ></div>
+
+                <!-- Página izquierda -->
+                <div class="p-6 sm:p-8 space-y-6">
+                  <div>
+                    <h3
+                      class="font-serif-ed italic text-3xl"
+                      style="color: var(--accent)"
+                    >
+                      Esta semana
+                    </h3>
+                    <p class="text-xs mt-1" style="color: var(--text-muted)">
+                      Metas semanales y resumen automático de hábitos
+                    </p>
+                  </div>
+
+                  <div>
+                    <h4 class="font-serif-ed text-base font-semibold mb-2">
+                      Metas de esta semana
+                    </h4>
+                    <div id="weeklyGoalsList" class="space-y-1.5"></div>
+                    <form
+                      onsubmit="addWeeklyGoal(event)"
+                      class="mt-2.5 flex gap-2"
+                    >
+                      <input
+                        id="weeklyGoalInput"
+                        type="text"
+                        placeholder="Agregar meta semanal..."
+                        class="flex-1 px-3 py-1.5 text-xs rounded-lg border bg-transparent"
+                        style="border-color: var(--card-border)"
+                      />
+                      <button
+                        type="submit"
+                        class="pill-btn px-3 py-1.5 rounded-lg text-xs font-semibold"
+                      >
+                        +
+                      </button>
+                    </form>
+                  </div>
+
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <h4 class="font-serif-ed text-base font-semibold">
+                        Hábitos esta semana
+                      </h4>
+                      <span
+                        class="text-[10px] px-2 py-0.5 rounded-full"
+                        style="
+                          background: var(--accent-soft);
+                          color: var(--sidebar-bg);
+                        "
+                        >Auto-completado</span
+                      >
+                    </div>
+                    <div class="overflow-x-auto">
+                      <table class="w-full text-xs">
+                        <thead>
+                          <tr
+                            id="weeklyHabitsHead"
+                            class="text-left"
+                            style="color: var(--text-muted)"
+                          ></tr>
+                        </thead>
+                        <tbody
+                          id="habitsTableBody"
+                          class="divide-y"
+                          style="border-color: var(--book-line)"
+                        ></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Página derecha -->
+                <div
+                  class="p-6 sm:p-8 border-t lg:border-t-0 lg:border-l space-y-6"
+                  style="border-color: var(--book-line)"
+                >
+                  <div class="flex items-center justify-between">
+                    <h3
+                      class="font-serif-ed italic text-3xl"
+                      style="color: var(--accent)"
+                    >
+                      Notas
+                    </h3>
+                    <span
+                      class="text-xs px-2.5 py-1 rounded-full"
+                      style="
+                        background: var(--accent-soft);
+                        color: var(--sidebar-bg);
+                      "
+                      >Auto-guardado</span
+                    >
+                  </div>
+
+                  <div>
+                    <textarea
+                      id="weeklyNotesArea"
+                      rows="6"
+                      placeholder="Recordatorios, prioridades, ideas..."
+                      class="w-full p-3 rounded-xl border bg-transparent book-lined text-sm focus:outline-none"
+                      style="border-color: var(--card-border)"
+                    ></textarea>
+                  </div>
+
+                  <div class="space-y-2.5 text-xs">
+                    <div class="font-serif-ed text-base font-semibold">
+                      Reflexión semanal (PMN)
+                    </div>
+                    <div>
+                      <span class="font-semibold" style="color: var(--accent)"
+                        >+ Plus (¿qué funcionó?):</span
+                      >
+                      <input
+                        id="pmnPlus"
+                        type="text"
+                        class="w-full mt-1 px-3 py-2 rounded-lg border bg-transparent"
+                        style="border-color: var(--card-border)"
+                      />
+                    </div>
+                    <div>
+                      <span class="font-semibold" style="color: var(--accent)"
+                        >− Minus (¿qué no funcionó?):</span
+                      >
+                      <input
+                        id="pmnMinus"
+                        type="text"
+                        class="w-full mt-1 px-3 py-2 rounded-lg border bg-transparent"
+                        style="border-color: var(--card-border)"
+                      />
+                    </div>
+                    <div>
+                      <span class="font-semibold" style="color: var(--accent)"
+                        >→ Next (próximo paso):</span
+                      >
+                      <input
+                        id="pmnNext"
+                        type="text"
+                        class="w-full mt-1 px-3 py-2 rounded-lg border bg-transparent"
+                        style="border-color: var(--card-border)"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ======================== CALENDARIO MENSUAL ======================== -->
+          <section
+            id="view-calendar"
+            class="view-section hidden fade-in space-y-5"
+          >
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold">
+                  Calendario mensual
+                </h2>
+                <p class="text-sm mt-1" style="color: var(--text-muted)">
+                  Sincronización ida y vuelta con Google Calendar mediante .ics
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  onclick="changeCalMonth(-1)"
+                  class="pill-btn w-9 h-9 rounded-full font-bold"
+                >
+                  ‹
+                </button>
+                <span
+                  id="calMonthTitle"
+                  class="font-serif-ed text-xl font-semibold min-w-[160px] text-center"
+                  >Enero 2027</span
+                >
+                <button
+                  onclick="changeCalMonth(1)"
+                  class="pill-btn w-9 h-9 rounded-full font-bold"
+                >
+                  ›
+                </button>
+                <button
+                  onclick="openEventModal()"
+                  class="btn-accent px-4 py-2 rounded-full text-xs font-semibold"
+                >
+                  + Evento
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="glass-card p-4 flex flex-wrap items-center justify-between gap-3"
+            >
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  onclick="exportToICS()"
+                  class="btn-accent px-4 py-2 rounded-full text-xs font-semibold"
+                >
+                  ↑ Exportar .ics (→ Google Calendar)
+                </button>
+                <label
+                  class="pill-btn px-4 py-2 rounded-full text-xs font-semibold cursor-pointer"
+                >
+                  ↓ Importar .ics (← Google Calendar)
+                  <input
+                    id="icsFileInput"
+                    type="file"
+                    accept=".ics,text/calendar"
+                    class="hidden"
+                    onchange="importFromICS(event)"
+                  />
+                </label>
+              </div>
+              <button
+                onclick="openIcsHelpModal()"
+                class="text-xs underline underline-offset-4 font-medium"
+                style="color: var(--accent)"
+              >
+                ¿Cómo sincronizar?
+              </button>
+            </div>
+
+            <div class="glass-card overflow-hidden">
+              <div
+                class="grid grid-cols-7 text-center text-[11px] uppercase tracking-wider font-semibold py-3 border-b"
+                style="
+                  border-color: var(--card-border);
+                  color: var(--text-muted);
+                "
+              >
+                <div>Dom</div>
+                <div>Lun</div>
+                <div>Mar</div>
+                <div>Mié</div>
+                <div>Jue</div>
+                <div>Vie</div>
+                <div>Sáb</div>
+              </div>
+              <div
+                id="calendarGrid"
+                class="grid grid-cols-7 divide-x divide-y"
+                style="border-color: var(--card-border)"
+              ></div>
+            </div>
+          </section>
+
+          <!-- ======================== ESTUDIO (SEPARADO) ======================== -->
+          <section
+            id="view-study"
+            class="view-section hidden fade-in space-y-6"
+          >
+            <div>
+              <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold">
+                Estudio
+              </h2>
+              <p class="text-sm mt-1" style="color: var(--text-muted)">
+                Tus 7 materias para recibirte y checklist conectado con tu día.
+              </p>
+            </div>
+
+            <!-- Checklist de Estudio conectado al Día -->
+            <div class="glass-card p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-serif-ed text-xl font-semibold">
+                  Checklist de Estudio (conectado a hoy)
+                </h3>
+                <span
+                  class="text-[11px] px-2.5 py-0.5 rounded-full"
+                  style="
+                    background: var(--accent-soft);
+                    color: var(--sidebar-bg);
+                  "
+                  >Sync con Checklist de hoy</span
+                >
+              </div>
+              <div id="studyTasksList" class="space-y-2"></div>
+              <form onsubmit="addStudyTask(event)" class="flex gap-2 pt-1">
+                <input
+                  id="studyTaskInput"
+                  type="text"
+                  placeholder="Ej. Repasar unidad 2 de Programación III..."
+                  class="flex-1 px-3.5 py-2 rounded-xl text-xs border bg-transparent"
+                  style="border-color: var(--card-border)"
+                />
+                <button
+                  type="submit"
+                  class="btn-accent px-4 py-2 rounded-xl text-xs font-semibold"
+                >
+                  + Agregar al día
+                </button>
+              </form>
+            </div>
+
+            <!-- Progreso general -->
+            <div class="glass-card p-5 space-y-2.5">
+              <div class="flex items-center justify-between text-sm">
+                <span class="font-serif-ed font-semibold text-lg"
+                  >Progreso hacia recibirte</span
+                >
+                <span
+                  id="subjectsProgressText"
+                  class="font-semibold"
+                  style="color: var(--sidebar-bg)"
+                  >0 / 7 aprobadas (0%)</span
+                >
+              </div>
+              <div
+                class="h-3 rounded-full overflow-hidden"
+                style="background: var(--accent-soft)"
+              >
+                <div
+                  id="subjectsProgressBar"
+                  class="h-full rounded-full transition-all duration-300"
+                  style="width: 0%; background: var(--sidebar-bg)"
+                ></div>
+              </div>
+            </div>
+
+            <!-- Tarjeta destacada: Proyecto Integrador -->
+            <div
+              class="rounded-2xl p-5 text-white shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              style="
+                background: linear-gradient(
+                  135deg,
+                  var(--sidebar-bg),
+                  var(--accent)
+                );
+              "
+            >
+              <div>
+                <span
+                  class="text-[10px] uppercase tracking-widest bg-white/15 px-2.5 py-0.5 rounded-full font-semibold"
+                  >Proyecto conjunto</span
+                >
+                <h3 class="font-serif-ed text-2xl font-semibold mt-2">
+                  Proyecto Integrador (Gestión de Proyectos + PP III)
+                </h3>
+                <p class="text-xs opacity-90 mt-1">
+                  Se rinden juntas con un solo proyecto integrador. Prepararlo
+                  bien te destraba 2 finales de una sola vez.
+                </p>
+              </div>
+              <span
+                class="font-serif-ed italic text-xl shrink-0 bg-white/10 px-4 py-2 rounded-xl text-center"
+                >2 en 1 ★</span
+              >
+            </div>
+
+            <div
+              id="subjectsGrid"
+              class="grid grid-cols-1 md:grid-cols-2 gap-4"
+            ></div>
+          </section>
+
+          <!-- ======================== TRABAJO (SEPARADO) ======================== -->
+          <section id="view-work" class="view-section hidden fade-in space-y-6">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold">
+                  Trabajo
+                </h2>
+                <p class="text-sm mt-1" style="color: var(--text-muted)">
+                  Postulaciones flexibles (IT o General) y seguimiento simple.
+                </p>
+              </div>
+              <button
+                onclick="openJobModal()"
+                class="btn-accent px-4 py-2 rounded-full text-xs font-semibold"
+              >
+                + Agregar postulación
+              </button>
+            </div>
+
+            <div class="glass-card overflow-x-auto">
+              <table class="w-full text-sm min-w-[600px]">
+                <thead>
+                  <tr
+                    class="text-left text-xs border-b"
+                    style="
+                      border-color: var(--card-border);
+                      color: var(--text-muted);
+                    "
+                  >
+                    <th class="p-4 font-medium">Empresa / Lugar</th>
+                    <th class="p-4 font-medium">Rol</th>
+                    <th class="p-4 font-medium">Estado</th>
+                    <th class="p-4 font-medium">Notas</th>
+                    <th class="p-4 w-10"></th>
+                  </tr>
+                </thead>
+                <tbody
+                  id="jobsTableBody"
+                  class="divide-y"
+                  style="border-color: var(--card-border)"
+                ></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ======================== MIS VIAJES ======================== -->
+          <section
+            id="view-travels"
+            class="view-section hidden fade-in space-y-6"
+          >
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold">
+                  Mis Viajes
+                </h2>
+                <p class="text-sm mt-1" style="color: var(--text-muted)">
+                  A dónde vas y los lugares que estás construyendo hacer
+                  realidad.
+                </p>
+              </div>
+              <button
+                onclick="openTripModal()"
+                class="btn-accent px-4 py-2 rounded-full text-xs font-semibold"
+              >
+                + Nuevo viaje
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div
+                class="lg:col-span-7 glass-card overflow-hidden flex flex-col justify-between p-6 sm:p-8 text-white relative"
+                style="
+                  background:
+                    linear-gradient(
+                      135deg,
+                      rgba(74, 21, 37, 0.95),
+                      rgba(125, 38, 70, 0.85)
+                    ),
+                    radial-gradient(
+                      circle at bottom right,
+                      #c8a262,
+                      transparent 60%
+                    );
+                "
+              >
+                <div>
+                  <span class="font-serif-ed italic text-lg opacity-90"
+                    >Próxima parada</span
+                  >
+                  <h3
+                    class="font-serif-ed text-4xl sm:text-5xl font-semibold mt-1"
+                  >
+                    Chile
+                  </h3>
+                  <p class="text-xs sm:text-sm opacity-85 mt-1">
+                    16 al 23 de enero, 2027 • 7 días
+                  </p>
+                </div>
+                <div class="grid grid-cols-4 gap-2 sm:gap-3 my-6">
+                  <div
+                    class="bg-white/15 backdrop-blur rounded-2xl p-3 text-center"
+                  >
+                    <div
+                      id="cdDays"
+                      class="font-serif-ed text-2xl sm:text-3xl font-bold"
+                    >
+                      --
+                    </div>
+                    <div
+                      class="text-[10px] uppercase tracking-wider opacity-80"
+                    >
+                      Días
+                    </div>
+                  </div>
+                  <div
+                    class="bg-white/15 backdrop-blur rounded-2xl p-3 text-center"
+                  >
+                    <div
+                      id="cdHours"
+                      class="font-serif-ed text-2xl sm:text-3xl font-bold"
+                    >
+                      --
+                    </div>
+                    <div
+                      class="text-[10px] uppercase tracking-wider opacity-80"
+                    >
+                      Horas
+                    </div>
+                  </div>
+                  <div
+                    class="bg-white/15 backdrop-blur rounded-2xl p-3 text-center"
+                  >
+                    <div
+                      id="cdMins"
+                      class="font-serif-ed text-2xl sm:text-3xl font-bold"
+                    >
+                      --
+                    </div>
+                    <div
+                      class="text-[10px] uppercase tracking-wider opacity-80"
+                    >
+                      Min
+                    </div>
+                  </div>
+                  <div
+                    class="bg-white/15 backdrop-blur rounded-2xl p-3 text-center"
+                  >
+                    <div
+                      id="cdSecs"
+                      class="font-serif-ed text-2xl sm:text-3xl font-bold"
+                    >
+                      --
+                    </div>
+                    <div
+                      class="text-[10px] uppercase tracking-wider opacity-80"
+                    >
+                      Seg
+                    </div>
+                  </div>
+                </div>
+                <div class="space-y-2 text-xs">
+                  <div class="flex justify-between">
+                    <span class="opacity-85">Preparación del viaje</span
+                    ><span id="tripPrepPct" class="font-semibold">0%</span>
+                  </div>
+                  <div class="h-2 bg-white/20 rounded-full overflow-hidden">
+                    <div
+                      id="tripPrepBar"
+                      class="h-full bg-white rounded-full transition-all"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                id="globeCard"
+                class="lg:col-span-5 glass-card p-6 flex flex-col items-center justify-between text-center"
+              >
+                <div class="w-full flex items-center justify-between mb-1">
+                  <span
+                    class="text-xs font-semibold"
+                    style="color: var(--text-muted)"
+                    >Ruta interactiva</span
+                  >
+                  <button
+                    id="togglePlaneBtn"
+                    onclick="togglePlaneAnim()"
+                    class="pill-btn px-3 py-1 rounded-full text-[11px] font-semibold"
+                  >
+                    Pausar
+                  </button>
+                </div>
+                <div class="w-56 h-56 my-2 relative">
+                  <svg viewBox="0 0 240 240" class="w-full h-full">
+                    <defs>
+                      <radialGradient id="globeGrad" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#FDF2F5" />
+                        <stop offset="65%" stop-color="#F2D8E0" />
+                        <stop offset="100%" stop-color="#E3BBC8" />
+                      </radialGradient>
+                    </defs>
+                    <circle
+                      cx="120"
+                      cy="120"
+                      r="96"
+                      fill="url(#globeGrad)"
+                      stroke="#C8A262"
+                      stroke-width="1.5"
+                    />
+                    <ellipse
+                      cx="120"
+                      cy="120"
+                      rx="96"
+                      ry="34"
+                      fill="none"
+                      stroke="#FFFFFF"
+                      stroke-width="1"
+                      opacity="0.7"
+                    />
+                    <ellipse
+                      cx="120"
+                      cy="120"
+                      rx="96"
+                      ry="68"
+                      fill="none"
+                      stroke="#FFFFFF"
+                      stroke-width="1"
+                      opacity="0.55"
+                    />
+                    <ellipse
+                      cx="120"
+                      cy="120"
+                      rx="44"
+                      ry="96"
+                      fill="none"
+                      stroke="#FFFFFF"
+                      stroke-width="1"
+                      opacity="0.7"
+                    />
+                    <line
+                      x1="120"
+                      y1="24"
+                      x2="120"
+                      y2="216"
+                      stroke="#FFFFFF"
+                      stroke-width="1"
+                      opacity="0.7"
+                    />
+                    <path
+                      d="M88,125 Q96,120 105,134 Q112,155 102,175 Q95,188 90,170 Q84,148 88,125 Z"
+                      fill="#C98FA3"
+                      opacity="0.65"
+                    />
+                    <path
+                      d="M68,62 Q88,52 104,68 Q98,92 84,96 Q68,88 68,62 Z"
+                      fill="#C98FA3"
+                      opacity="0.5"
+                    />
+                    <path
+                      d="M138,58 Q168,52 184,74 Q174,102 154,108 Q138,94 138,58 Z"
+                      fill="#4A1525"
+                      opacity="0.18"
+                    />
+                    <path
+                      d="M142,118 Q166,115 170,145 Q154,166 140,148 Z"
+                      fill="#C98FA3"
+                      opacity="0.5"
+                    />
+                    <path
+                      id="flightPath"
+                      d="M 94 162 Q 70 112 92 78"
+                      fill="none"
+                      stroke="#C8A262"
+                      stroke-width="2.2"
+                      class="dash-flow"
+                    />
+                    <circle cx="94" cy="162" r="4.5" fill="#4A1525" />
+                    <circle cx="92" cy="78" r="4.5" fill="#C8A262" />
+                    <g id="planeIcon">
+                      <path
+                        d="M0,-8 L3,-2 L9,2 L9,4 L3,2 L2,7 L4,9 L4,10 L0,8.5 L-4,10 L-4,9 L-2,7 L-3,2 L-9,4 L-9,2 L-3,-2 Z"
+                        fill="#4A1525"
+                      />
+                    </g>
+                  </svg>
+                </div>
+                <div class="flex items-center justify-center gap-4 text-xs">
+                  <span class="inline-flex items-center gap-1.5"
+                    ><i
+                      class="w-2.5 h-2.5 rounded-full inline-block"
+                      style="background: #4a1525"
+                    ></i
+                    >Base</span
+                  >
+                  <span class="inline-flex items-center gap-1.5"
+                    ><i
+                      class="w-2.5 h-2.5 rounded-full inline-block"
+                      style="background: #c8a262"
+                    ></i
+                    >Planeado</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card p-5">
+              <h4 class="font-serif-ed text-lg font-semibold mb-3">
+                Checklist para Chile
+              </h4>
+              <div
+                id="tripChecklist"
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-sm"
+              ></div>
+            </div>
+
+            <div
+              id="dreamTripsGrid"
+              class="grid grid-cols-1 md:grid-cols-3 gap-5"
+            ></div>
+          </section>
+
+          <!-- ======================== FINANZAS (6 FRASCOS) ======================== -->
+          <section
+            id="view-finances"
+            class="view-section hidden fade-in space-y-6"
+          >
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold">
+                  Finanzas simples
+                </h2>
+                <p class="text-sm mt-1" style="color: var(--text-muted)">
+                  Qué entró, qué salió y qué queda — con tus 6 frascos.
+                </p>
+              </div>
+              <div class="flex gap-2">
+                <button
+                  onclick="openFinanceModal('expense')"
+                  class="btn-accent px-4 py-2 rounded-full text-xs font-semibold"
+                >
+                  + Registrar movimiento
+                </button>
+                <button
+                  onclick="openFinanceModal('income')"
+                  class="pill-btn px-4 py-2 rounded-full text-xs font-semibold"
+                >
+                  + Ingreso
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-6 glass-card p-6 space-y-4">
+                <h3 class="font-serif-ed text-2xl font-semibold">Resumen</h3>
+                <div class="space-y-3 text-sm pt-1">
+                  <div
+                    class="flex justify-between py-2 border-b"
+                    style="border-color: var(--card-border)"
+                  >
+                    <span style="color: var(--text-muted)">Ingresos</span
+                    ><span
+                      id="finIncomeTotal"
+                      class="font-semibold text-emerald-700"
+                      >$0</span
+                    >
+                  </div>
+                  <div
+                    class="flex justify-between py-2 border-b"
+                    style="border-color: var(--card-border)"
+                  >
+                    <span style="color: var(--text-muted)">Gastos</span
+                    ><span
+                      id="finExpenseTotal"
+                      class="font-semibold text-rose-700"
+                      >-$0</span
+                    >
+                  </div>
+                  <div class="flex justify-between py-2 text-base">
+                    <span class="font-serif-ed font-semibold">Te queda</span
+                    ><span
+                      id="finBalanceTotal"
+                      class="font-serif-ed font-bold text-xl"
+                      style="color: var(--sidebar-bg)"
+                      >$0</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="lg:col-span-6 glass-card p-6 flex flex-col sm:flex-row items-center gap-6"
+              >
+                <div class="relative w-40 h-40 shrink-0">
+                  <svg
+                    id="financeDonut"
+                    viewBox="0 0 120 120"
+                    class="w-full h-full -rotate-90"
+                  ></svg>
+                  <div
+                    class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none"
+                  >
+                    <span
+                      id="donutTotalLabel"
+                      class="font-serif-ed font-bold text-base"
+                      >$0</span
+                    >
+                    <span
+                      class="text-[10px] uppercase tracking-wider"
+                      style="color: var(--text-muted)"
+                      >gastado</span
+                    >
+                  </div>
+                </div>
+                <div
+                  id="financeLegend"
+                  class="flex-1 w-full space-y-1.5 text-xs"
+                ></div>
+              </div>
+            </div>
+
+            <div
+              id="jarsGrid"
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+            ></div>
+
+            <div class="glass-card p-6">
+              <h3 class="font-serif-ed text-xl font-semibold mb-3">
+                Últimos movimientos
+              </h3>
+              <div
+                id="transactionsList"
+                class="divide-y max-h-56 overflow-y-auto text-sm"
+                style="border-color: var(--card-border)"
+              ></div>
+            </div>
+          </section>
+
+          <!-- ======================== CONFIGURACIÓN (10 TEMAS) ======================== -->
+          <section
+            id="view-settings"
+            class="view-section hidden fade-in space-y-6"
+          >
+            <div>
+              <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold">
+                Configuración
+              </h2>
+              <p class="text-sm mt-1" style="color: var(--text-muted)">
+                Elegí entre 10 paletas editoriales para personalizar tu Mi 2027.
+              </p>
+            </div>
+
+            <div class="glass-card p-6 space-y-5">
+              <h3 class="font-serif-ed text-xl font-semibold">
+                Paletas de colores
+              </h3>
+              <div
+                id="themesGrid"
+                class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"
+              ></div>
+              <div
+                class="pt-4 border-t flex items-center justify-between"
+                style="border-color: var(--card-border)"
+              >
+                <div>
+                  <div class="text-sm font-semibold">Modo oscuro</div>
+                  <div class="text-xs" style="color: var(--text-muted)">
+                    Descansá la vista por la noche.
+                  </div>
+                </div>
+                <label class="inline-flex items-center cursor-pointer">
+                  <input
+                    id="darkModeToggle"
+                    type="checkbox"
+                    class="sr-only peer"
+                    onchange="setDarkMode(this.checked)"
+                  />
+                  <div
+                    class="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:bg-[#4A1525] relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-transform peer-checked:after:translate-x-5"
+                  ></div>
+                </label>
+              </div>
+            </div>
+
+            <div
+              class="glass-card p-6 flex flex-wrap items-center justify-between gap-4"
+            >
+              <div>
+                <h3 class="font-serif-ed text-lg font-semibold">
+                  Restablecer datos
+                </h3>
+                <p class="text-xs" style="color: var(--text-muted)">
+                  Vuelve los datos de ejemplo a su estado inicial en
+                  localStorage.
+                </p>
+              </div>
+              <button
+                onclick="resetDemoData()"
+                class="pill-btn px-4 py-2 rounded-full text-xs font-semibold text-rose-700 border-rose-200"
+              >
+                Restablecer
+              </button>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ======================== MODALES ======================== -->
+    <div
+      id="quoteModal"
+      class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4"
+    >
+      <div class="glass-card w-full max-w-md p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif-ed text-2xl font-semibold">
+            Escribir mi frase
+          </h3>
+          <button
+            onclick="closeModal('quoteModal')"
+            class="text-lg opacity-60 hover:opacity-100"
+          >
+            ✕
+          </button>
+        </div>
+        <form onsubmit="saveCustomQuote(event)" class="space-y-3 text-sm">
+          <textarea
+            id="customQuoteInput"
+            required
+            rows="3"
+            placeholder="Escribí una frase que te inspire hoy..."
+            class="w-full p-3 rounded-xl border bg-transparent"
+            style="border-color: var(--card-border)"
+          ></textarea>
+          <div class="flex justify-end gap-2">
+            <button
+              type="button"
+              onclick="closeModal('quoteModal')"
+              class="pill-btn px-4 py-2 rounded-full text-xs"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="btn-accent px-5 py-2 rounded-full text-xs font-semibold"
+            >
+              Guardar frase
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="eventModal"
+      class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4"
+    >
+      <div class="glass-card w-full max-w-md p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif-ed text-2xl font-semibold">Nuevo evento</h3>
+          <button
+            onclick="closeModal('eventModal')"
+            class="text-lg opacity-60 hover:opacity-100"
+          >
+            ✕
+          </button>
+        </div>
+        <form onsubmit="saveNewEvent(event)" class="space-y-3 text-sm">
+          <input
+            id="evTitle"
+            required
+            type="text"
+            placeholder="Ej. Final Programación III / Viaje a Chile"
+            class="w-full px-3.5 py-2 rounded-xl border bg-transparent"
+            style="border-color: var(--card-border)"
+          />
+          <div class="grid grid-cols-2 gap-3">
+            <input
+              id="evDate"
+              required
+              type="date"
+              value="2027-01-16"
+              class="w-full px-3 py-2 rounded-xl border bg-transparent"
+              style="border-color: var(--card-border)"
+            />
+            <select
+              id="evColor"
+              class="w-full px-3 py-2 rounded-xl border bg-transparent"
+              style="border-color: var(--card-border)"
+            >
+              <option value="#4A1525">Viajes</option>
+              <option value="#3D5A80">Estudio / Trabajo</option>
+              <option value="#3B6247">Salud & Fuerza</option>
+              <option value="#B5833B">Arte & Canto</option>
+            </select>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button
+              type="button"
+              onclick="closeModal('eventModal')"
+              class="pill-btn px-4 py-2 rounded-full text-xs"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="btn-accent px-5 py-2 rounded-full text-xs font-semibold"
+            >
+              Guardar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="icsHelpModal"
+      class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4"
+    >
+      <div class="glass-card w-full max-w-lg p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif-ed text-2xl font-semibold">
+            Sincronizar con Google Calendar
+          </h3>
+          <button
+            onclick="closeModal('icsHelpModal')"
+            class="text-lg opacity-60 hover:opacity-100"
+          >
+            ✕
+          </button>
+        </div>
+        <ol
+          class="space-y-3 text-sm list-decimal list-inside"
+          style="color: var(--text-muted)"
+        >
+          <li>
+            <strong style="color: var(--text-main)"
+              >De esta app → Google Calendar:</strong
+            >
+            tocá <em>Exportar .ics</em>. En Google Calendar web andá a
+            Configuración → <em>Importar y exportar</em> → elegí el archivo
+            descargado.
+          </li>
+          <li>
+            <strong style="color: var(--text-main)"
+              >De Google Calendar → esta app:</strong
+            >
+            exportá tu calendario desde Google Calendar web (te baja un archivo
+            <code>.ics</code>).
+          </li>
+          <li>
+            <strong style="color: var(--text-main)">Cargar acá:</strong> tocá
+            <em>Importar .ics</em> en el Calendario Mensual.
+          </li>
+        </ol>
+        <div class="flex justify-end pt-2">
+          <button
+            onclick="closeModal('icsHelpModal')"
+            class="btn-accent px-5 py-2 rounded-full text-xs font-semibold"
+          >
+            ¡Entendido!
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="financeModal"
+      class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4"
+    >
+      <div class="glass-card w-full max-w-md p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 id="finModalTitle" class="font-serif-ed text-2xl font-semibold">
+            Registrar movimiento
+          </h3>
+          <button
+            onclick="closeModal('financeModal')"
+            class="text-lg opacity-60 hover:opacity-100"
+          >
+            ✕
+          </button>
+        </div>
+        <form onsubmit="saveFinanceTx(event)" class="space-y-3 text-sm">
+          <input type="hidden" id="finTxType" value="expense" />
+          <input
+            id="finTxDesc"
+            required
+            type="text"
+            placeholder="Ej. Café / Sueldo / Ahorro Auto"
+            class="w-full px-3.5 py-2 rounded-xl border bg-transparent"
+            style="border-color: var(--card-border)"
+          />
+          <div class="grid grid-cols-2 gap-3">
+            <input
+              id="finTxAmount"
+              required
+              type="number"
+              min="1"
+              placeholder="Monto ($ ARS)"
+              class="w-full px-3 py-2 rounded-xl border bg-transparent"
+              style="border-color: var(--card-border)"
+            />
+            <select
+              id="finTxJar"
+              class="w-full px-3 py-2 rounded-xl border bg-transparent"
+              style="border-color: var(--card-border)"
+            >
+              <option value="Gastos personales">Gastos personales</option>
+              <option value="Ingresos y empleabilidad">
+                Ingresos y empleabilidad
+              </option>
+              <option value="Fondo de emergencia">Fondo de emergencia</option>
+              <option value="Formación y herramientas">
+                Formación y herramientas
+              </option>
+              <option value="Viajes">Viajes</option>
+              <option value="Proyecto Auto (Mendoza)">
+                Proyecto Auto (Mendoza)
+              </option>
+            </select>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button
+              type="button"
+              onclick="closeModal('financeModal')"
+              class="pill-btn px-4 py-2 rounded-full text-xs"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="btn-accent px-5 py-2 rounded-full text-xs font-semibold"
+            >
+              Guardar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="jobModal"
+      class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4"
+    >
+      <div class="glass-card w-full max-w-md p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif-ed text-2xl font-semibold">
+            Nueva postulación
+          </h3>
+          <button
+            onclick="closeModal('jobModal')"
+            class="text-lg opacity-60 hover:opacity-100"
+          >
+            ✕
+          </button>
+        </div>
+        <form onsubmit="saveJob(event)" class="space-y-3 text-sm">
+          <input
+            id="jobCompany"
+            required
+            type="text"
+            placeholder="Empresa / Lugar"
+            class="w-full px-3.5 py-2 rounded-xl border bg-transparent"
+            style="border-color: var(--card-border)"
+          />
+          <div class="grid grid-cols-2 gap-3">
+            <select
+              id="jobRole"
+              class="w-full px-3 py-2 rounded-xl border bg-transparent"
+              style="border-color: var(--card-border)"
+            >
+              <option value="IT">IT / Software</option>
+              <option value="General">General</option>
+            </select>
+            <select
+              id="jobStatus"
+              class="w-full px-3 py-2 rounded-xl border bg-transparent"
+              style="border-color: var(--card-border)"
+            >
+              <option value="Pendiente">Pendiente</option>
+              <option value="Postulado">Postulado</option>
+              <option value="Entrevista">Entrevista</option>
+              <option value="Cerrado">Cerrado</option>
+            </select>
+          </div>
+          <input
+            id="jobNotes"
+            type="text"
+            placeholder="Notas"
+            class="w-full px-3.5 py-2 rounded-xl border bg-transparent"
+            style="border-color: var(--card-border)"
+          />
+          <div class="flex justify-end gap-2 pt-2">
+            <button
+              type="button"
+              onclick="closeModal('jobModal')"
+              class="pill-btn px-4 py-2 rounded-full text-xs"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="btn-accent px-5 py-2 rounded-full text-xs font-semibold"
+            >
+              Agregar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="tripModal"
+      class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4"
+    >
+      <div class="glass-card w-full max-w-md p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif-ed text-2xl font-semibold">Nuevo viaje</h3>
+          <button
+            onclick="closeModal('tripModal')"
+            class="text-lg opacity-60 hover:opacity-100"
+          >
+            ✕
+          </button>
+        </div>
+        <form onsubmit="saveNewTrip(event)" class="space-y-3 text-sm">
+          <input
+            id="tripName"
+            required
+            type="text"
+            placeholder="Destino"
+            class="w-full px-3.5 py-2 rounded-xl border bg-transparent"
+            style="border-color: var(--card-border)"
+          />
+          <input
+            id="tripSub"
+            required
+            type="text"
+            placeholder="Fecha estimada"
+            class="w-full px-3.5 py-2 rounded-xl border bg-transparent"
+            style="border-color: var(--card-border)"
+          />
+          <input
+            id="tripGoal"
+            required
+            type="number"
+            min="1"
+            placeholder="Meta de ahorro ($ ARS)"
+            class="w-full px-3.5 py-2 rounded-xl border bg-transparent"
+            style="border-color: var(--card-border)"
+          />
+          <div class="flex justify-end gap-2 pt-2">
+            <button
+              type="button"
+              onclick="closeModal('tripModal')"
+              class="pill-btn px-4 py-2 rounded-full text-xs"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="btn-accent px-5 py-2 rounded-full text-xs font-semibold"
+            >
+              Crear viaje
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="pactModal"
+      class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4"
+    >
+      <div class="glass-card w-full max-w-md p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif-ed text-2xl font-semibold">Nuevo pacto PACT</h3>
+          <button
+            onclick="closeModal('pactModal')"
+            class="text-lg opacity-60 hover:opacity-100"
+          >
+            ✕
+          </button>
+        </div>
+        <form onsubmit="saveNewPact(event)" class="space-y-3 text-sm">
+          <input
+            id="pactTitle"
+            required
+            type="text"
+            placeholder="Ej. Descubrir si disfruto canto"
+            class="w-full px-3.5 py-2 rounded-xl border bg-transparent"
+            style="border-color: var(--card-border)"
+          />
+          <input
+            id="pactDesc"
+            required
+            type="text"
+            placeholder="Acción concreta y frecuencia"
+            class="w-full px-3.5 py-2 rounded-xl border bg-transparent"
+            style="border-color: var(--card-border)"
+          />
+          <input
+            id="pactGoal"
+            required
+            type="number"
+            min="1"
+            value="8"
+            placeholder="Cantidad de sesiones"
+            class="w-full px-3.5 py-2 rounded-xl border bg-transparent"
+            style="border-color: var(--card-border)"
+          />
+          <div class="flex justify-end gap-2 pt-2">
+            <button
+              type="button"
+              onclick="closeModal('pactModal')"
+              class="pill-btn px-4 py-2 rounded-full text-xs"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              class="btn-accent px-5 py-2 rounded-full text-xs font-semibold"
+            >
+              Crear pacto
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div
+      id="toast"
+      class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full text-xs font-semibold text-white shadow-xl opacity-0 pointer-events-none transition-all"
+      style="background: var(--sidebar-bg)"
+    ></div>
+
+    <script>
+      const STORAGE_KEY = "mi_2027_iara_v3";
+
+      const MONTHS_DATA = [
+        {
+          name: "Enero",
+          focus: "Reinicio",
+          goals:
+            "Establecer rutina, comenzar actividad física, diario y meditación. Investigar canto y organizar finanzas.",
+        },
+        {
+          name: "Febrero",
+          focus: "Descubrimiento",
+          goals:
+            "Probar canto, explorar actuación, hacer actividades nuevas y comenzar un primer experimento creativo.",
+        },
+        {
+          name: "Marzo",
+          focus: "Primeros resultados",
+          goals:
+            "Grabar un primer cover, evaluar hábitos, terminar el primer ciclo de experimentos y revisar objetivos.",
+        },
+        {
+          name: "Abril",
+          focus: "Formación",
+          goals:
+            "Elegir una actividad artística para profundizar, investigar cursos y mejorar empleabilidad.",
+        },
+        {
+          name: "Mayo",
+          focus: "Expresión",
+          goals:
+            "Crear contenido audiovisual, experimentar con modelaje y ampliar experiencias sociales.",
+        },
+        {
+          name: "Junio",
+          focus: "Independencia",
+          goals:
+            "Revisar ingresos, ahorro, formación y oportunidades de viaje. Evaluar el segundo trimestre.",
+        },
+        {
+          name: "Julio",
+          focus: "Expansión",
+          goals:
+            "Hacer una experiencia nueva fuera de la rutina, continuar formación artística y explorar nuevos lugares.",
+        },
+        {
+          name: "Agosto",
+          focus: "Proyecto personal",
+          goals:
+            "Desarrollar un proyecto creativo propio: video, canción, sesión fotográfica o producción.",
+        },
+        {
+          name: "Septiembre",
+          focus: "Oportunidades",
+          goals:
+            "Investigar intercambio, revisar presupuesto del auto y evaluar avances profesionales.",
+        },
+        {
+          name: "Octubre",
+          focus: "Consolidación",
+          goals:
+            "Profundizar habilidades, sostener hábitos y terminar proyectos pendientes.",
+        },
+        {
+          name: "Noviembre",
+          focus: "Proyección",
+          goals:
+            "Evaluar oportunidades laborales, económicas y educativas para 2028.",
+        },
+        {
+          name: "Diciembre",
+          focus: "Cierre",
+          goals:
+            "Revisar el año, registrar aprendizajes, reconocer experiencias y diseñar el próximo ciclo.",
+        },
+      ];
+
+      const BASE_HABITS = [
+        "Dormir 8–10 h",
+        "Escribir en diario",
+        "Meditar (5–10 min)",
+        "Leer (15–30 min)",
+        "Movimiento / Caminata",
+        "Entrenamiento de fuerza",
+        "Hidratación",
+        "Ordenar espacio (10 min)",
+        "Reducir celular",
+        "Reflexión nocturna",
+        "Cuaderno de observación",
+      ];
+
+      const THEMES = [
+        {
+          id: "burgundy",
+          name: "Signature Burgundy",
+          main: "#4A1525",
+          soft: "#EED8DF",
+        },
+        { id: "sage", name: "Sage Green", main: "#354738", soft: "#DAE4DB" },
+        { id: "navy", name: "Midnight Navy", main: "#1B2845", soft: "#D6DEEE" },
+        {
+          id: "cream",
+          name: "Editorial Cream",
+          main: "#5B4A3F",
+          soft: "#EAE1D7",
+        },
+        {
+          id: "espresso",
+          name: "Warm Espresso",
+          main: "#2D1F1A",
+          soft: "#E6D8D0",
+        },
+        {
+          id: "dusty-rose",
+          name: "Dusty Rose",
+          main: "#7A4B56",
+          soft: "#F3DFE4",
+        },
+        {
+          id: "terracotta",
+          name: "Terracotta",
+          main: "#8C3F2B",
+          soft: "#F2DDD6",
+        },
+        {
+          id: "lavender",
+          name: "Lavender Mist",
+          main: "#4A3F6B",
+          soft: "#E4DFF2",
+        },
+        { id: "ocean", name: "Ocean Slate", main: "#23495D", soft: "#D7E8F0" },
+        { id: "forest", name: "Forest Pine", main: "#1F3B2C", soft: "#D5E6DC" },
+      ];
+
+      const JAR_COLORS = {
+        "Ingresos y empleabilidad": "#6B8F71",
+        "Fondo de emergencia": "#4E6B53",
+        "Gastos personales": "#B56B84",
+        "Formación y herramientas": "#3D5A80",
+        Viajes: "#C8A262",
+        "Proyecto Auto (Mendoza)": "#4A1525",
+      };
+
+      const DEFAULT_STATE = {
+        theme: "burgundy",
+        darkMode: false,
+        activeMonth: 0,
+        selectedDayISO: null,
+        quoteIdx: 0,
+        quotes: [
+          "“Las mañanas tranquilas también cuentan como progreso.”",
+          "“Dejá de esperar a estar preparada: empezá con un pequeño experimento.”",
+          "“Romantizá los días ordinarios: son la mayoría de tu vida.”",
+          "“La disciplina amable construye más que la exigencia extrema.”",
+        ],
+        waterGoal: 2,
+        // Registros por fecha YYYY-MM-DD
+        dailyLogs: {},
+        tasks: [
+          {
+            id: 1,
+            text: "Armar CV doble enfoque (IT + general)",
+            done: false,
+            tag: "",
+          },
+          {
+            id: 2,
+            text: "Revisar valija para Chile (16/01)",
+            done: false,
+            tag: "",
+          },
+          {
+            id: 3,
+            text: "Repasar ejercicios de Programación III",
+            done: false,
+            tag: "Estudio",
+          },
+        ],
+        weeklyGoals: [
+          {
+            id: 1,
+            text: "3 entrenamientos de fuerza o movimiento",
+            done: false,
+          },
+          { id: 2, text: "4–5 registros en el diario", done: false },
+          { id: 3, text: "Un espacio de ocio sin productividad", done: false },
+        ],
+        weeklyNotes: "",
+        pmnPlus: "",
+        pmnMinus: "",
+        pmnNext: "",
+        pact: {
+          title: "Descubrir si disfruto aprender canto",
+          desc: "Practicar técnica vocal 20 min, 2 veces por semana.",
+          done: 2,
+          goal: 8,
+        },
+        events: [
+          {
+            id: 1,
+            title: "Viaje a Chile (Inicio)",
+            date: "2027-01-16",
+            color: "#4A1525",
+          },
+          {
+            id: 2,
+            title: "Viaje a Chile (Regreso)",
+            date: "2027-01-23",
+            color: "#4A1525",
+          },
+          {
+            id: 3,
+            title: "Bloque de estudio: Programación III",
+            date: "2027-01-11",
+            color: "#3D5A80",
+          },
+          {
+            id: 4,
+            title: "Bloque de estudio: Seguridad Informática",
+            date: "2027-01-13",
+            color: "#3D5A80",
+          },
+        ],
+        subjects: [
+          {
+            id: 1,
+            name: "Programación III",
+            badge: "Final (Estudiar)",
+            status: "Estudiando",
+            notes: "Repasar estructuras y ejercicios tipo final.",
+          },
+          {
+            id: 2,
+            name: "Seguridad Informática",
+            badge: "Final (Estudiar)",
+            status: "Pendiente",
+            notes: "Armar resumen de conceptos clave.",
+          },
+          {
+            id: 3,
+            name: "Base de Datos II",
+            badge: "Promocional (Solo ir a firmar)",
+            status: "Lista",
+            notes: "¡Solo falta ir a firmar libreta!",
+          },
+          {
+            id: 4,
+            name: "Probabilidad y Estadística",
+            badge: "Final (Estudiar)",
+            status: "Pendiente",
+            notes: "Practicar ejercicios de examen.",
+          },
+          {
+            id: 5,
+            name: "Ética Profesional",
+            badge: "Promocional (Solo ir a firmar)",
+            status: "Lista",
+            notes: "¡Solo falta ir a firmar libreta!",
+          },
+          {
+            id: 6,
+            name: "Gestión de Proyectos de Software",
+            badge: "Final · Proyecto conjunto con PP III",
+            status: "Estudiando",
+            notes: "Documentación y gestión del proyecto integrador.",
+          },
+          {
+            id: 7,
+            name: "Práctica Profesionalizante III",
+            badge: "Final · Proyecto conjunto con Gestión",
+            status: "Estudiando",
+            notes: "Desarrollo y defensa junto con Gestión.",
+          },
+        ],
+        jobs: [
+          {
+            id: 1,
+            company: "Estudio / Consultora Local",
+            role: "IT",
+            status: "Pendiente",
+            notes: "Enviar CV actualizado al volver de Chile.",
+          },
+          {
+            id: 2,
+            company: "Comercio / Atención al cliente",
+            role: "General",
+            status: "Pendiente",
+            notes: "Opción flexible para ingreso rápido.",
+          },
+        ],
+        transactions: [
+          {
+            id: 1,
+            type: "income",
+            desc: "Ahorro base inicial",
+            amount: 250000,
+            jar: "Ingresos y empleabilidad",
+            date: "2027-01-05",
+          },
+          {
+            id: 2,
+            type: "expense",
+            desc: "Gastos personales",
+            amount: 40000,
+            jar: "Gastos personales",
+            date: "2027-01-08",
+          },
+          {
+            id: 3,
+            type: "expense",
+            desc: "Fondo de emergencia",
+            amount: 50000,
+            jar: "Fondo de emergencia",
+            date: "2027-01-09",
+          },
+          {
+            id: 4,
+            type: "expense",
+            desc: "Reserva viaje Chile",
+            amount: 65000,
+            jar: "Viajes",
+            date: "2027-01-10",
+          },
+          {
+            id: 5,
+            type: "expense",
+            desc: "Primer aporte Auto",
+            amount: 30000,
+            jar: "Proyecto Auto (Mendoza)",
+            date: "2027-01-11",
+          },
+        ],
+        tripChecklist: [
+          { id: 1, text: "DNI / documentación al día", done: true },
+          { id: 2, text: "Asistencia al viajero", done: true },
+          { id: 3, text: "Armar valija de verano", done: false },
+          { id: 4, text: "Presupuesto diario", done: false },
+          { id: 5, text: "Mapas offline", done: false },
+        ],
+        dreamTrips: [
+          {
+            name: "Chile",
+            subtitle: "16 al 23 de enero 2027",
+            saved: 65000,
+            goal: 180000,
+            grad: "from-[#4A1525] to-[#8E3F5B]",
+          },
+          {
+            name: "Nueva York",
+            subtitle: "Sueño 2027/2028",
+            saved: 0,
+            goal: 1500000,
+            grad: "from-[#1B2845] to-[#4A5D82]",
+          },
+        ],
+      };
+
+      let state = loadState();
+      let calYear = 2027;
+      let calMonth = 0;
+      let weekOffset = 0;
+      let planePaused = false;
+      let planeProgress = 0;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(DEFAULT_STATE);
+          return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+        } catch {
+          return structuredClone(DEFAULT_STATE);
+        }
+      }
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.remove("opacity-0", "pointer-events-none");
+        setTimeout(
+          () => t.classList.add("opacity-0", "pointer-events-none"),
+          2200,
+        );
+      }
+
+      function toISO(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+        const d = String(dateObj.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+      function parseISO(iso) {
+        const [y, m, d] = iso.split("-").map(Number);
+        return new Date(y, m - 1, d);
+      }
+      function formatDayLabel(iso) {
+        const dt = parseISO(iso);
+        const txt = dt.toLocaleDateString("es-AR", {
+          weekday: "long",
+          day: "numeric",
+        });
+        return txt.charAt(0).toUpperCase() + txt.slice(1);
+      }
+      function getDayLog(iso) {
+        if (!state.dailyLogs[iso]) {
+          state.dailyLogs[iso] = {
+            habits: {},
+            mood: 2,
+            energy: 3,
+            water: 0,
+            notes: "",
+            bedTime: "23:30",
+            fallDelay: 15,
+            wakeTime: "08:00",
+            sleepHours: 8.25,
+          };
+        }
+        return state.dailyLogs[iso];
+      }
+
+      // ============ ENTRADA / SALIDA INTRO ============
+      function enterMonth(monthIdx) {
+        state.activeMonth = monthIdx;
+        calMonth = monthIdx;
+        calYear = 2027;
+        weekOffset = 0;
+
+        const today = new Date();
+        if (today.getFullYear() === 2027 && today.getMonth() === monthIdx) {
+          state.selectedDayISO = toISO(today);
+        } else {
+          state.selectedDayISO = `2027-${String(monthIdx + 1).padStart(2, "0")}-01`;
+        }
+        saveState();
+
+        document.getElementById("introScreen").classList.add("hidden");
+        document.getElementById("appShell").classList.remove("hidden");
+
+        updateMonthHeaders();
+        navigateTo("day");
+      }
+
+      function backToIntro() {
+        document.getElementById("appShell").classList.add("hidden");
+        document.getElementById("introScreen").classList.remove("hidden");
+        closeMobileSidebar();
+      }
+
+      function updateMonthHeaders() {
+        const m = MONTHS_DATA[state.activeMonth];
+        document.getElementById("sidebarMonthTitle").textContent = m.name;
+        document.getElementById("sidebarMonthFocus").textContent = m.focus;
+        document.getElementById("mobileMonthTitle").textContent = m.name;
+        document.getElementById("mobileMonthFocus").textContent = m.focus;
+        document.getElementById("monthGoalSummary").textContent =
+          `${m.name} (${m.focus}) · ${m.goals}`;
+        const dayLbl = formatDayLabel(state.selectedDayISO || "2027-01-01");
+        document.getElementById("navDayLabel").textContent = dayLbl;
+        document.getElementById("selectedDayBadge").textContent = dayLbl;
+      }
+
+      // ============ TEMAS ============
+      function applyTheme() {
+        document.documentElement.setAttribute(
+          "data-theme",
+          state.theme || "burgundy",
+        );
+        document.documentElement.setAttribute(
+          "data-dark",
+          state.darkMode ? "true" : "false",
+        );
+        const toggle = document.getElementById("darkModeToggle");
+        if (toggle) toggle.checked = !!state.darkMode;
+      }
+      function setTheme(id) {
+        state.theme = id;
+        saveState();
+        applyTheme();
+        renderThemes();
+        showToast("Paleta aplicada");
+      }
+      function setDarkMode(v) {
+        state.darkMode = v;
+        saveState();
+        applyTheme();
+      }
+      function toggleDarkModeQuick() {
+        setDarkMode(!state.darkMode);
+      }
+
+      // ============ NAVEGACIÓN ============
+      function navigateTo(view) {
+        document
+          .querySelectorAll(".view-section")
+          .forEach((s) => s.classList.add("hidden"));
+        document.getElementById("view-" + view).classList.remove("hidden");
+        document
+          .querySelectorAll(".nav-item[data-view]")
+          .forEach((b) =>
+            b.classList.toggle("active", b.dataset.view === view),
+          );
+        closeMobileSidebar();
+        if (view === "day") renderDay();
+        if (view === "weekly") renderWeekly();
+        if (view === "calendar") renderCalendar();
+        if (view === "study") renderStudy();
+        if (view === "work") renderWork();
+        if (view === "travels") renderTravels();
+        if (view === "finances") renderFinances();
+        if (view === "settings") renderThemes();
+      }
+
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("sidebarOverlay");
+      document.getElementById("mobileMenuBtn").onclick = () => {
+        sidebar.classList.remove("-translate-x-full");
+        overlay.classList.remove("hidden");
+      };
+      document.getElementById("closeMobileMenu").onclick = closeMobileSidebar;
+      overlay.onclick = closeMobileSidebar;
+      function closeMobileSidebar() {
+        sidebar.classList.add("-translate-x-full");
+        overlay.classList.add("hidden");
+      }
+      document
+        .querySelectorAll(".nav-item[data-view]")
+        .forEach((b) =>
+          b.addEventListener("click", () => navigateTo(b.dataset.view)),
+        );
+
+      // ============ MODALES ============
+      function openModal(id) {
+        const el = document.getElementById(id);
+        el.classList.remove("hidden");
+        el.classList.add("flex");
+      }
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        el.classList.add("hidden");
+        el.classList.remove("flex");
+      }
+      function openIcsHelpModal() {
+        openModal("icsHelpModal");
+      }
+      function openQuoteModal() {
+        document.getElementById("customQuoteInput").value = "";
+        openModal("quoteModal");
+      }
+      function saveCustomQuote(e) {
+        e.preventDefault();
+        const q = document.getElementById("customQuoteInput").value.trim();
+        if (!q) return;
+        state.quotes.unshift(`“${q.replace(/^[“"]+|[”"]+$/g, "")}”`);
+        state.quoteIdx = 0;
+        saveState();
+        closeModal("quoteModal");
+        renderDay();
+        showToast("Frase guardada");
+      }
+      function nextQuote() {
+        state.quoteIdx = (state.quoteIdx + 1) % state.quotes.length;
+        saveState();
+        document.getElementById("quoteText").textContent =
+          state.quotes[state.quoteIdx];
+      }
+
+      // ============ VISTA DEL DÍA ============
+      function shiftSelectedDay(delta) {
+        const dt = parseISO(state.selectedDayISO);
+        dt.setDate(dt.getDate() + delta);
+        state.selectedDayISO = toISO(dt);
+        if (dt.getMonth() !== state.activeMonth) {
+          state.activeMonth = dt.getMonth();
+          calMonth = state.activeMonth;
+        }
+        saveState();
+        updateMonthHeaders();
+        renderDay();
+      }
+
+      function renderDay() {
+        const h = new Date().getHours();
+        const greet =
+          h < 12 ? "Buenos días" : h < 20 ? "Buenas tardes" : "Buenas noches";
+        document.getElementById("dayGreeting").innerHTML =
+          `${greet}, <span class="not-italic font-semibold">Iara</span>`;
+        document.getElementById("quoteText").textContent =
+          state.quotes[state.quoteIdx % state.quotes.length];
+
+        const iso = state.selectedDayISO || "2027-01-01";
+        const log = getDayLog(iso);
+
+        // Tiny Experiments Pact integrado
+        const p = state.pact;
+        const pactPct = Math.min(100, Math.round((p.done / p.goal) * 100));
+        document.getElementById("activePactBanner").innerHTML = `
+        <div class="space-y-1">
+          <span class="text-[10px] uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--sidebar-bg);">Tiny Experiment · Pacto activo</span>
+          <h4 class="font-serif-ed text-xl font-semibold">${p.title}</h4>
+          <p class="text-xs" style="color: var(--text-muted);">${p.desc}</p>
+        </div>
+        <div class="flex items-center gap-4 shrink-0">
+          <div class="text-right">
+            <div class="font-serif-ed text-lg font-bold">${p.done} / ${p.goal}</div>
+            <div class="text-[10px]" style="color: var(--text-muted);">${pactPct}% completado</div>
+          </div>
+          <button onclick="markPactToday()" class="btn-accent px-4 py-2 rounded-full text-xs font-semibold">Marcar hoy ✓</button>
+        </div>`;
+
+        // Hábitos de hoy
+        let doneHabits = 0;
+        document.getElementById("todayHabitsList").innerHTML = BASE_HABITS.map(
+          (hab, idx) => {
+            const checked = !!log.habits[idx];
+            if (checked) doneHabits++;
+            return `
+          <button onclick="toggleDayHabit(${idx})" class="flex items-center gap-2.5 p-2 rounded-xl border text-left text-xs transition ${checked ? "font-semibold" : "opacity-85 hover:opacity-100"}" style="${checked ? "background:var(--accent-soft);border-color:var(--sidebar-bg);" : "border-color:var(--card-border);"}">
+            <span class="w-4 h-4 rounded-md border flex items-center justify-center shrink-0 text-[10px]" style="${checked ? "background:var(--sidebar-bg);border-color:var(--sidebar-bg);color:#fff;" : "border-color:var(--accent);"}">${checked ? "✓" : ""}</span>
+            <span class="truncate">${hab}</span>
+          </button>`;
+          },
+        ).join("");
+        document.getElementById("habitsTodayBadge").textContent =
+          `${doneHabits}/${BASE_HABITS.length}`;
+
+        // Checklist de hoy (incluye tareas de Estudio)
+        const doneTasks = state.tasks.filter((t) => t.done).length;
+        document.getElementById("tasksCountBadge").textContent =
+          `${doneTasks}/${state.tasks.length}`;
+        document.getElementById("dayTasksList").innerHTML = state.tasks
+          .map(
+            (t) => `
+        <div class="flex items-center justify-between gap-2 group py-1">
+          <button onclick="toggleTask(${t.id})" class="flex items-center gap-2.5 text-left text-xs flex-1 min-w-0">
+            <span class="w-4 h-4 rounded-full border flex items-center justify-center shrink-0 text-[9px]" style="${t.done ? "background:var(--sidebar-bg);border-color:var(--sidebar-bg);color:#fff;" : "border-color:var(--accent);"}">${t.done ? "✓" : ""}</span>
+            <span class="${t.done ? "line-through opacity-50" : ""} truncate">${t.text}</span>
+            ${t.tag ? `<span class="text-[9px] px-1.5 py-0.5 rounded-full shrink-0" style="background:var(--accent-soft);color:var(--sidebar-bg);">${t.tag}</span>` : ""}
+          </button>
+          <button onclick="deleteTask(${t.id})" class="opacity-0 group-hover:opacity-60 hover:!opacity-100 text-xs px-1">✕</button>
+        </div>`,
+          )
+          .join("");
+
+        // Eventos
+        const upcoming = [...state.events]
+          .sort((a, b) => a.date.localeCompare(b.date))
+          .slice(0, 4);
+        document.getElementById("dayEventsList").innerHTML = upcoming
+          .map(
+            (e) => `
+        <div class="flex items-center gap-2.5 p-2 rounded-xl" style="background: var(--page-bg);">
+          <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${e.color};"></span>
+          <div class="min-w-0 flex-1">
+            <div class="font-medium text-xs truncate">${e.title}</div>
+            <div class="text-[10px]" style="color: var(--text-muted);">${e.date}</div>
+          </div>
+        </div>`,
+          )
+          .join("");
+
+        // Mood & Energía
+        const moods = [
+          { emoji: "😣", label: "Difícil" },
+          { emoji: "😔", label: "Bajo" },
+          { emoji: "🙂", label: "Bien" },
+          { emoji: "😊", label: "Muy bien" },
+          { emoji: "🤩", label: "Genial" },
+        ];
+        document.getElementById("dayMoodButtons").innerHTML = moods
+          .map(
+            (mo, i) => `
+        <button onclick="setDayMood(${i})" class="p-2 rounded-xl border flex flex-col items-center gap-0.5 transition ${log.mood === i ? "shadow-sm" : "opacity-70"}" style="${log.mood === i ? "background:var(--accent-soft);border-color:var(--sidebar-bg);" : "border-color:var(--card-border);"}">
+          <span class="text-lg">${mo.emoji}</span>
+          <span class="text-[9px] font-semibold">${mo.label}</span>
+        </button>`,
+          )
+          .join("");
+        document.getElementById("dayEnergyLabel").textContent =
+          `${log.energy} / 5`;
+        document.getElementById("dayEnergyBars").innerHTML = [1, 2, 3, 4, 5]
+          .map(
+            (n) => `
+        <button onclick="setDayEnergy(${n})" class="h-3 rounded-full" style="background:${n <= log.energy ? "var(--sidebar-bg)" : "var(--accent-soft)"};"></button>`,
+          )
+          .join("");
+
+        // Agua (1 L)
+        document.getElementById("waterGoalSelect").value = String(
+          state.waterGoal,
+        );
+        updateWaterUI();
+
+        // Notas del día
+        document.getElementById("dayNotesInput").value = log.notes || "";
+
+        // Sueño
+        document.getElementById("sleepBedTime").value = log.bedTime || "23:30";
+        document.getElementById("sleepFallDelay").value = String(
+          log.fallDelay ?? 15,
+        );
+        document.getElementById("sleepWakeTime").value =
+          log.wakeTime || "08:00";
+        document.getElementById("sleepCalculatedBadge").textContent =
+          `${(log.sleepHours || 0).toFixed(1)} h`;
+        renderSleepChart();
+      }
+
+      function markPactToday() {
+        if (state.pact.done < state.pact.goal) {
+          state.pact.done++;
+          saveState();
+          renderDay();
+          showToast("¡Avance de pacto registrado!");
+        }
+      }
+      function openPactModal() {
+        openModal("pactModal");
+      }
+      function saveNewPact(e) {
+        e.preventDefault();
+        state.pact = {
+          title: document.getElementById("pactTitle").value.trim(),
+          desc: document.getElementById("pactDesc").value.trim(),
+          done: 0,
+          goal: Number(document.getElementById("pactGoal").value),
+        };
+        document.getElementById("pactTitle").value = "";
+        document.getElementById("pactDesc").value = "";
+        saveState();
+        closeModal("pactModal");
+        renderDay();
+        showToast("Pacto actualizado");
+      }
+
+      function toggleDayHabit(idx) {
+        const log = getDayLog(state.selectedDayISO);
+        log.habits[idx] = !log.habits[idx];
+        saveState();
+        renderDay();
+      }
+      function focusQuickTask() {
+        navigateTo("day");
+        setTimeout(() => document.getElementById("quickTaskInput").focus(), 80);
+      }
+      function addQuickTask(e) {
+        e.preventDefault();
+        const input = document.getElementById("quickTaskInput");
+        if (!input.value.trim()) return;
+        state.tasks.unshift({
+          id: Date.now(),
+          text: input.value.trim(),
+          done: false,
+          tag: "",
+        });
+        input.value = "";
+        saveState();
+        renderDay();
+      }
+      function toggleTask(id) {
+        const t = state.tasks.find((x) => x.id === id);
+        if (t) t.done = !t.done;
+        saveState();
+        renderDay();
+        if (!document.getElementById("view-study").classList.contains("hidden"))
+          renderStudy();
+      }
+      function deleteTask(id) {
+        state.tasks = state.tasks.filter((x) => x.id !== id);
+        saveState();
+        renderDay();
+        if (!document.getElementById("view-study").classList.contains("hidden"))
+          renderStudy();
+      }
+      function setDayMood(i) {
+        getDayLog(state.selectedDayISO).mood = i;
+        saveState();
+        renderDay();
+      }
+      function setDayEnergy(n) {
+        getDayLog(state.selectedDayISO).energy = n;
+        saveState();
+        renderDay();
+      }
+      function saveDayNotes(v) {
+        getDayLog(state.selectedDayISO).notes = v;
+        saveState();
+      }
+
+      // Agua 1 L
+      function setWaterGoal(val) {
+        state.waterGoal = Number(val);
+        saveState();
+        updateWaterUI();
+      }
+      function changeWater(delta) {
+        const log = getDayLog(state.selectedDayISO);
+        log.water = Math.max(
+          0,
+          Math.min(5, Math.round(((log.water || 0) + delta) * 10) / 10),
+        );
+        saveState();
+        updateWaterUI();
+      }
+      function updateWaterUI() {
+        const log = getDayLog(state.selectedDayISO);
+        const val = log.water || 0;
+        const goal = state.waterGoal || 2;
+        const pct = Math.min(100, (val / goal) * 100);
+        document.getElementById("waterLitersText").textContent = val.toFixed(1);
+        document.getElementById("waterLevelBar").style.height = pct + "%";
+        const rem = Math.max(0, goal - val);
+        document.getElementById("waterSubtitle").textContent =
+          rem === 0
+            ? "¡Meta diaria cumplida! 💧"
+            : `Faltan ${rem.toFixed(1)} L`;
+      }
+
+      // Sueño automático + gráfico SVG 7 días
+      function calcSleepHours(bedStr, delayMin, wakeStr) {
+        const [bh, bm] = bedStr.split(":").map(Number);
+        const [wh, wm] = wakeStr.split(":").map(Number);
+        let start = bh * 60 + bm + Number(delayMin || 0);
+        let end = wh * 60 + wm;
+        if (end <= start) end += 1440;
+        return Math.round(((end - start) / 60) * 100) / 100;
+      }
+      function updateSleepEntry() {
+        const log = getDayLog(state.selectedDayISO);
+        log.bedTime = document.getElementById("sleepBedTime").value;
+        log.fallDelay = Number(document.getElementById("sleepFallDelay").value);
+        log.wakeTime = document.getElementById("sleepWakeTime").value;
+        log.sleepHours = calcSleepHours(
+          log.bedTime,
+          log.fallDelay,
+          log.wakeTime,
+        );
+        saveState();
+        document.getElementById("sleepCalculatedBadge").textContent =
+          `${log.sleepHours.toFixed(1)} h`;
+        renderSleepChart();
+      }
+      function renderSleepChart() {
+        const svg = document.getElementById("sleepChartSvg");
+        const baseDt = parseISO(state.selectedDayISO || "2027-01-01");
+        let bars = "";
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(baseDt);
+          d.setDate(d.getDate() - i);
+          const iso = toISO(d);
+          const hrs = state.dailyLogs[iso]?.sleepHours || 0;
+          const barH = Math.min(82, (hrs / 10) * 82);
+          const x = 18 + (6 - i) * 56;
+          const y = 96 - barH;
+          const dayLbl = d
+            .toLocaleDateString("es-AR", { weekday: "short" })
+            .slice(0, 3);
+          const fill =
+            hrs >= 8
+              ? "var(--sidebar-bg)"
+              : hrs >= 6
+                ? "var(--accent)"
+                : "var(--accent-soft)";
+          bars += `
+          <rect x="${x}" y="14" width="32" height="82" rx="8" fill="var(--accent-soft)" opacity="0.35"/>
+          <rect x="${x}" y="${y}" width="32" height="${barH}" rx="8" fill="${fill}"/>
+          <text x="${x + 16}" y="112" text-anchor="middle" font-size="10" fill="var(--text-muted)">${dayLbl}</text>
+          <text x="${x + 16}" y="${Math.max(12, y - 4)}" text-anchor="middle" font-size="9" font-weight="600" fill="var(--text-main)">${hrs ? hrs.toFixed(1) : "-"}</text>
+        `;
+        }
+        // Línea guía 8h
+        const y8 = 96 - (8 / 10) * 82;
+        svg.innerHTML =
+          `<line x1="8" y1="${y8}" x2="412" y2="${y8}" stroke="var(--accent-gold)" stroke-width="1" stroke-dasharray="4 4" opacity="0.7"/>` +
+          bars;
+      }
+
+      // ============ SEMANA (ANIMACIÓN LIBRO) ============
+      function getWeekStart(iso) {
+        const d = parseISO(iso);
+        const day = d.getDay(); // 0=Dom
+        d.setDate(d.getDate() - day + weekOffset * 7);
+        return d;
+      }
+      function renderWeekly(direction) {
+        const shell = document.getElementById("weeklyBookShell");
+        if (direction) {
+          shell.classList.remove("book-flip-next", "book-flip-prev");
+          void shell.offsetWidth;
+          shell.classList.add(
+            direction > 0 ? "book-flip-next" : "book-flip-prev",
+          );
+        }
+
+        const start = getWeekStart(state.selectedDayISO || "2027-01-01");
+        const end = new Date(start);
+        end.setDate(end.getDate() + 6);
+        const fmt = { day: "numeric", month: "short" };
+        document.getElementById("weekLabel").textContent =
+          `${start.toLocaleDateString("es-AR", fmt)} – ${end.toLocaleDateString("es-AR", fmt)}, 2027`;
+
+        // Metas semanales
+        document.getElementById("weeklyGoalsList").innerHTML = state.weeklyGoals
+          .map(
+            (g) => `
+        <div class="flex items-center justify-between gap-2 py-1 border-b" style="border-color: var(--book-line);">
+          <button onclick="toggleWeeklyGoal(${g.id})" class="flex items-center gap-2 text-xs text-left flex-1">
+            <span class="w-4 h-4 rounded-full border flex items-center justify-center text-[9px]" style="${g.done ? "background:var(--sidebar-bg);border-color:var(--sidebar-bg);color:#fff;" : "border-color:var(--accent);"}">${g.done ? "✓" : ""}</span>
+            <span class="${g.done ? "line-through opacity-50" : ""}">${g.text}</span>
+          </button>
+          <button onclick="deleteWeeklyGoal(${g.id})" class="text-[11px] opacity-40 hover:opacity-100">✕</button>
+        </div>`,
+          )
+          .join("");
+
+        // Cabecera días
+        const weekDates = [];
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(start);
+          d.setDate(d.getDate() + i);
+          weekDates.push(toISO(d));
+        }
+        document.getElementById("weeklyHabitsHead").innerHTML =
+          `<th class="py-1.5 pr-2 font-medium">Hábito</th>` +
+          weekDates
+            .map((iso) => {
+              const d = parseISO(iso);
+              const l = d
+                .toLocaleDateString("es-AR", { weekday: "narrow" })
+                .toUpperCase();
+              return `<th class="py-1.5 text-center w-7">${l}</th>`;
+            })
+            .join("");
+
+        // Tabla sincronizada automáticamente con los registros diarios
+        document.getElementById("habitsTableBody").innerHTML = BASE_HABITS.map(
+          (hab, hi) => `
+        <tr>
+          <td class="py-1.5 pr-2 font-medium whitespace-nowrap text-[11px]">${hab}</td>
+          ${weekDates
+            .map((iso) => {
+              const ok = !!state.dailyLogs[iso]?.habits?.[hi];
+              return `<td class="py-1.5 text-center"><span class="w-4 h-4 rounded-full mx-auto flex items-center justify-center text-[9px]" style="${ok ? "background:var(--sidebar-bg);color:#fff;" : "border:1px solid rgba(74,21,37,0.22);"}">${ok ? "✓" : ""}</span></td>`;
+            })
+            .join("")}
+        </tr>`,
+        ).join("");
+
+        const notes = document.getElementById("weeklyNotesArea");
+        notes.value = state.weeklyNotes || "";
+        notes.oninput = () => {
+          state.weeklyNotes = notes.value;
+          saveState();
+        };
+        ["pmnPlus", "pmnMinus", "pmnNext"].forEach((k) => {
+          const el = document.getElementById(k);
+          el.value = state[k] || "";
+          el.oninput = () => {
+            state[k] = el.value;
+            saveState();
+          };
+        });
+      }
+      function shiftWeek(d) {
+        weekOffset += d;
+        renderWeekly(d);
+      }
+      function addWeeklyGoal(e) {
+        e.preventDefault();
+        const input = document.getElementById("weeklyGoalInput");
+        if (!input.value.trim()) return;
+        state.weeklyGoals.push({
+          id: Date.now(),
+          text: input.value.trim(),
+          done: false,
+        });
+        input.value = "";
+        saveState();
+        renderWeekly();
+      }
+      function toggleWeeklyGoal(id) {
+        const g = state.weeklyGoals.find((x) => x.id === id);
+        if (g) g.done = !g.done;
+        saveState();
+        renderWeekly();
+      }
+      function deleteWeeklyGoal(id) {
+        state.weeklyGoals = state.weeklyGoals.filter((x) => x.id !== id);
+        saveState();
+        renderWeekly();
+      }
+
+      // ============ CALENDARIO + .ICS ============
+      function changeCalMonth(d) {
+        calMonth += d;
+        if (calMonth < 0) {
+          calMonth = 11;
+          calYear--;
+        }
+        if (calMonth > 11) {
+          calMonth = 0;
+          calYear++;
+        }
+        renderCalendar();
+      }
+      function renderCalendar() {
+        document.getElementById("calMonthTitle").textContent =
+          `${MONTHS_DATA[calMonth].name} ${calYear}`;
+        const grid = document.getElementById("calendarGrid");
+        const firstDay = new Date(calYear, calMonth, 1).getDay();
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+        let html = "";
+        for (let i = 0; i < firstDay; i++)
+          html += `<div class="min-h-[82px] sm:min-h-[100px] p-1.5 opacity-25"></div>`;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+          const dayEvents = state.events.filter((e) => e.date === iso);
+          const isSel = iso === state.selectedDayISO;
+          html += `
+          <div class="min-h-[82px] sm:min-h-[100px] p-1.5 flex flex-col gap-1">
+            <span class="text-xs font-medium px-1.5 py-0.5 w-fit rounded-full ${isSel ? "text-white font-semibold" : ""}" style="${isSel ? "background:var(--sidebar-bg);" : ""}">${d}</span>
+            ${dayEvents.map((e) => `<div class="text-[10px] leading-tight text-white px-1.5 py-1 rounded-md truncate" style="background:${e.color};" title="${e.title}">${e.title}</div>`).join("")}
+          </div>`;
+        }
+        grid.innerHTML = html;
+      }
+      function openEventModal() {
+        openModal("eventModal");
+      }
+      function saveNewEvent(e) {
+        e.preventDefault();
+        state.events.push({
+          id: Date.now(),
+          title: document.getElementById("evTitle").value.trim(),
+          date: document.getElementById("evDate").value,
+          color: document.getElementById("evColor").value,
+        });
+        document.getElementById("evTitle").value = "";
+        saveState();
+        closeModal("eventModal");
+        renderDay();
+        renderCalendar();
+        showToast("Evento guardado");
+      }
+      function exportToICS() {
+        const lines = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Mi 2027//Iara//ES",
+          "CALSCALE:GREGORIAN",
+        ];
+        state.events.forEach((ev) => {
+          lines.push(
+            "BEGIN:VEVENT",
+            `UID:${ev.id}@mi2027.app`,
+            `DTSTART;VALUE=DATE:${ev.date.replace(/-/g, "")}`,
+            `SUMMARY:${ev.title}`,
+            "END:VEVENT",
+          );
+        });
+        lines.push("END:VCALENDAR");
+        const blob = new Blob([lines.join("\r\n")], {
+          type: "text/calendar;charset=utf-8",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "mi-2027-google-calendar.ics";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Archivo .ics descargado");
+      }
+      function importFromICS(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const blocks = e.target.result.split("BEGIN:VEVENT").slice(1);
+          let added = 0;
+          blocks.forEach((block) => {
+            const sumMatch = block.match(/SUMMARY(?:;[^:]*)?:(.+)/);
+            const dtMatch = block.match(/DTSTART(?:;[^:]*)?:(\d{8})/);
+            if (sumMatch && dtMatch) {
+              const raw = dtMatch[1];
+              state.events.push({
+                id: Date.now() + added,
+                title: sumMatch[1].trim().replace(/\r/g, ""),
+                date: `${raw.slice(0, 4)}-${raw.slice(4, 6)}-${raw.slice(6, 8)}`,
+                color: "#3D5A80",
+              });
+              added++;
+            }
+          });
+          saveState();
+          renderCalendar();
+          renderDay();
+          showToast(`${added} evento(s) importados`);
+          event.target.value = "";
+        };
+        reader.readAsText(file);
+      }
+
+      // ============ ESTUDIO ============
+      function renderStudy() {
+        const studyTasks = state.tasks.filter((t) => t.tag === "Estudio");
+        document.getElementById("studyTasksList").innerHTML = studyTasks.length
+          ? studyTasks
+              .map(
+                (t) => `
+        <div class="flex items-center justify-between gap-2 py-1 border-b" style="border-color: var(--card-border);">
+          <button onclick="toggleTask(${t.id})" class="flex items-center gap-2.5 text-left text-xs flex-1">
+            <span class="w-4 h-4 rounded-full border flex items-center justify-center text-[9px]" style="${t.done ? "background:var(--sidebar-bg);border-color:var(--sidebar-bg);color:#fff;" : "border-color:var(--accent);"}">${t.done ? "✓" : ""}</span>
+            <span class="${t.done ? "line-through opacity-50" : ""}">${t.text}</span>
+          </button>
+          <button onclick="deleteTask(${t.id})" class="text-xs opacity-40 hover:opacity-100">✕</button>
+        </div>`,
+              )
+              .join("")
+          : `<p class="text-xs opacity-60">Agregá tareas de estudio y aparecerán automáticamente en tu Checklist de hoy.</p>`;
+
+        const approved = state.subjects.filter(
+          (s) => s.status === "Aprobada",
+        ).length;
+        const pct = Math.round((approved / state.subjects.length) * 100);
+        document.getElementById("subjectsProgressText").textContent =
+          `${approved} / ${state.subjects.length} aprobadas (${pct}%)`;
+        document.getElementById("subjectsProgressBar").style.width = pct + "%";
+
+        document.getElementById("subjectsGrid").innerHTML = state.subjects
+          .map((s) => {
+            const isPromo = s.badge.includes("Promocional");
+            return `
+          <div class="glass-card p-5 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-serif-ed text-lg font-semibold leading-snug">${s.name}</h4>
+              <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full shrink-0" style="${isPromo ? "background:#DAE4DB;color:#2E4A33;" : "background:var(--accent-soft);color:var(--sidebar-bg);"}">${s.badge}</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span style="color: var(--text-muted);">Estado:</span>
+              <select onchange="updateSubjectStatus(${s.id}, this.value)" class="px-2.5 py-1 rounded-lg border bg-transparent font-medium text-xs" style="border-color: var(--card-border);">
+                ${["Pendiente", "Estudiando", "Lista", "Aprobada"].map((st) => `<option value="${st}" ${s.status === st ? "selected" : ""}>${st}</option>`).join("")}
+              </select>
+            </div>
+            <input type="text" value="${s.notes}" onchange="updateSubjectNotes(${s.id}, this.value)" placeholder="Notas de cursada o final..." class="w-full px-3 py-1.5 rounded-lg border bg-transparent text-xs" style="border-color: var(--card-border);" />
+          </div>`;
+          })
+          .join("");
+      }
+      function addStudyTask(e) {
+        e.preventDefault();
+        const input = document.getElementById("studyTaskInput");
+        if (!input.value.trim()) return;
+        state.tasks.unshift({
+          id: Date.now(),
+          text: input.value.trim(),
+          done: false,
+          tag: "Estudio",
+        });
+        input.value = "";
+        saveState();
+        renderStudy();
+        showToast("Agregado a Estudio y al Checklist de hoy");
+      }
+      function updateSubjectStatus(id, val) {
+        const s = state.subjects.find((x) => x.id === id);
+        if (s) s.status = val;
+        saveState();
+        renderStudy();
+      }
+      function updateSubjectNotes(id, val) {
+        const s = state.subjects.find((x) => x.id === id);
+        if (s) s.notes = val;
+        saveState();
+      }
+
+      // ============ TRABAJO ============
+      function renderWork() {
+        document.getElementById("jobsTableBody").innerHTML = state.jobs
+          .map(
+            (j) => `
+        <tr>
+          <td class="p-4 font-semibold">${j.company}</td>
+          <td class="p-4"><span class="text-xs px-2.5 py-0.5 rounded-full" style="background:var(--accent-soft);color:var(--sidebar-bg);">${j.role}</span></td>
+          <td class="p-4">
+            <select onchange="updateJobStatus(${j.id}, this.value)" class="px-2 py-1 rounded-lg border bg-transparent text-xs" style="border-color: var(--card-border);">
+              ${["Pendiente", "Postulado", "Entrevista", "Cerrado"].map((st) => `<option value="${st}" ${j.status === st ? "selected" : ""}>${st}</option>`).join("")}
+            </select>
+          </td>
+          <td class="p-4 text-xs" style="color: var(--text-muted);">${j.notes}</td>
+          <td class="p-4 text-right"><button onclick="deleteJob(${j.id})" class="text-xs opacity-40 hover:opacity-100">✕</button></td>
+        </tr>`,
+          )
+          .join("");
+      }
+      function openJobModal() {
+        openModal("jobModal");
+      }
+      function saveJob(e) {
+        e.preventDefault();
+        state.jobs.unshift({
+          id: Date.now(),
+          company: document.getElementById("jobCompany").value.trim(),
+          role: document.getElementById("jobRole").value,
+          status: document.getElementById("jobStatus").value,
+          notes: document.getElementById("jobNotes").value.trim(),
+        });
+        document.getElementById("jobCompany").value = "";
+        document.getElementById("jobNotes").value = "";
+        saveState();
+        closeModal("jobModal");
+        renderWork();
+        showToast("Postulación agregada");
+      }
+      function updateJobStatus(id, val) {
+        const j = state.jobs.find((x) => x.id === id);
+        if (j) j.status = val;
+        saveState();
+      }
+      function deleteJob(id) {
+        state.jobs = state.jobs.filter((x) => x.id !== id);
+        saveState();
+        renderWork();
+      }
+
+      // ============ VIAJES ============
+      function updateChileCountdown() {
+        const target = new Date("2027-01-16T00:00:00-03:00").getTime();
+        const diff = Math.max(0, target - Date.now());
+        document.getElementById("cdDays").textContent = Math.floor(
+          diff / 86400000,
+        );
+        document.getElementById("cdHours").textContent = String(
+          Math.floor((diff % 86400000) / 3600000),
+        ).padStart(2, "0");
+        document.getElementById("cdMins").textContent = String(
+          Math.floor((diff % 3600000) / 60000),
+        ).padStart(2, "0");
+        document.getElementById("cdSecs").textContent = String(
+          Math.floor((diff % 60000) / 1000),
+        ).padStart(2, "0");
+      }
+      function animatePlane() {
+        if (!planePaused) {
+          const path = document.getElementById("flightPath");
+          const plane = document.getElementById("planeIcon");
+          if (path && plane) {
+            const len = path.getTotalLength();
+            planeProgress = (planeProgress + 0.004) % 1;
+            const pt = path.getPointAtLength(planeProgress * len);
+            const ptNext = path.getPointAtLength(
+              Math.min(len, (planeProgress + 0.02) * len),
+            );
+            const angle =
+              Math.atan2(ptNext.y - pt.y, ptNext.x - pt.x) * (180 / Math.PI) +
+              90;
+            plane.setAttribute(
+              "transform",
+              `translate(${pt.x}, ${pt.y}) rotate(${angle})`,
+            );
+          }
+        }
+        requestAnimationFrame(animatePlane);
+      }
+      function togglePlaneAnim() {
+        planePaused = !planePaused;
+        document.getElementById("togglePlaneBtn").textContent = planePaused
+          ? "Reanudar"
+          : "Pausar";
+        document
+          .getElementById("globeCard")
+          .classList.toggle("paused-anim", planePaused);
+      }
+      function renderTravels() {
+        const done = state.tripChecklist.filter((x) => x.done).length;
+        const pct = Math.round((done / state.tripChecklist.length) * 100);
+        document.getElementById("tripPrepPct").textContent = pct + "%";
+        document.getElementById("tripPrepBar").style.width = pct + "%";
+        document.getElementById("tripChecklist").innerHTML = state.tripChecklist
+          .map(
+            (c) => `
+        <button onclick="toggleTripCheck(${c.id})" class="flex items-center gap-2.5 text-left py-1">
+          <span class="w-5 h-5 rounded-full border flex items-center justify-center text-[10px] shrink-0" style="${c.done ? "background:var(--sidebar-bg);border-color:var(--sidebar-bg);color:#fff;" : "border-color:var(--accent);"}">${c.done ? "✓" : ""}</span>
+          <span class="${c.done ? "line-through opacity-50" : ""}">${c.text}</span>
+        </button>`,
+          )
+          .join("");
+        document.getElementById("dreamTripsGrid").innerHTML = state.dreamTrips
+          .map((tr, i) => {
+            const p = Math.min(100, Math.round((tr.saved / tr.goal) * 100));
+            return `
+          <div class="glass-card overflow-hidden flex flex-col">
+            <div class="h-28 p-5 text-white bg-gradient-to-br ${tr.grad} flex flex-col justify-end"><div class="font-serif-ed text-2xl font-semibold">${tr.name}</div><div class="text-xs opacity-85">${tr.subtitle}</div></div>
+            <div class="p-4 space-y-2">
+              <div class="flex justify-between text-xs"><span>Ahorrado</span><span class="font-semibold">${formatARS(tr.saved)} / ${formatARS(tr.goal)}</span></div>
+              <div class="h-2 rounded-full overflow-hidden" style="background: var(--accent-soft);"><div class="h-full rounded-full" style="width:${p}%; background: var(--sidebar-bg);"></div></div>
+              <button onclick="addDreamSaving(${i})" class="pill-btn w-full py-1.5 rounded-full text-xs font-medium mt-1">+ Sumar $10.000</button>
+            </div>
+          </div>`;
+          })
+          .join("");
+      }
+      function toggleTripCheck(id) {
+        const item = state.tripChecklist.find((x) => x.id === id);
+        if (item) item.done = !item.done;
+        saveState();
+        renderTravels();
+      }
+      function addDreamSaving(i) {
+        state.dreamTrips[i].saved += 10000;
+        saveState();
+        renderTravels();
+        showToast("Ahorro sumado");
+      }
+      function openTripModal() {
+        openModal("tripModal");
+      }
+      function saveNewTrip(e) {
+        e.preventDefault();
+        state.dreamTrips.push({
+          name: document.getElementById("tripName").value.trim(),
+          subtitle: document.getElementById("tripSub").value.trim(),
+          saved: 0,
+          goal: Number(document.getElementById("tripGoal").value),
+          grad: "from-[#354738] to-[#6B8F71]",
+        });
+        document.getElementById("tripName").value = "";
+        document.getElementById("tripSub").value = "";
+        document.getElementById("tripGoal").value = "";
+        saveState();
+        closeModal("tripModal");
+        renderTravels();
+        showToast("Viaje agregado");
+      }
+
+      // ============ FINANZAS ============
+      function formatARS(n) {
+        return "$" + Number(n || 0).toLocaleString("es-AR");
+      }
+      function openFinanceModal(type) {
+        document.getElementById("finTxType").value = type;
+        document.getElementById("finModalTitle").textContent =
+          type === "income" ? "Nuevo ingreso" : "Registrar movimiento";
+        openModal("financeModal");
+      }
+      function saveFinanceTx(e) {
+        e.preventDefault();
+        state.transactions.unshift({
+          id: Date.now(),
+          type: document.getElementById("finTxType").value,
+          desc: document.getElementById("finTxDesc").value.trim(),
+          amount: Number(document.getElementById("finTxAmount").value),
+          jar: document.getElementById("finTxJar").value,
+          date: new Date().toISOString().slice(0, 10),
+        });
+        document.getElementById("finTxDesc").value = "";
+        document.getElementById("finTxAmount").value = "";
+        saveState();
+        closeModal("financeModal");
+        renderFinances();
+        showToast("Movimiento guardado");
+      }
+      function renderFinances() {
+        const income = state.transactions
+          .filter((t) => t.type === "income")
+          .reduce((a, b) => a + b.amount, 0);
+        const expenses = state.transactions
+          .filter((t) => t.type === "expense")
+          .reduce((a, b) => a + b.amount, 0);
+        document.getElementById("finIncomeTotal").textContent =
+          formatARS(income);
+        document.getElementById("finExpenseTotal").textContent =
+          "-" + formatARS(expenses);
+        document.getElementById("finBalanceTotal").textContent = formatARS(
+          income - expenses,
+        );
+        document.getElementById("donutTotalLabel").textContent =
+          formatARS(expenses);
+
+        const byJar = {};
+        state.transactions
+          .filter((t) => t.type === "expense")
+          .forEach((t) => {
+            byJar[t.jar] = (byJar[t.jar] || 0) + t.amount;
+          });
+        const radius = 44,
+          circ = 2 * Math.PI * radius;
+        let offset = 0,
+          svgHtml = `<circle cx="60" cy="60" r="${radius}" fill="none" stroke="rgba(74,21,37,0.08)" stroke-width="18"/>`,
+          legHtml = "";
+        Object.entries(byJar).forEach(([jar, val]) => {
+          const pct = expenses ? val / expenses : 0;
+          const dash = pct * circ;
+          const col = JAR_COLORS[jar] || "#4A1525";
+          svgHtml += `<circle cx="60" cy="60" r="${radius}" fill="none" stroke="${col}" stroke-width="18" stroke-dasharray="${dash} ${circ}" stroke-dashoffset="-${offset}"/>`;
+          offset += dash;
+          legHtml += `<div class="flex items-center justify-between gap-2"><span class="inline-flex items-center gap-2 truncate"><i class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${col};"></i>${jar}</span><span class="font-semibold">${Math.round(pct * 100)}%</span></div>`;
+        });
+        document.getElementById("financeDonut").innerHTML = svgHtml;
+        document.getElementById("financeLegend").innerHTML =
+          legHtml || '<p class="opacity-60">Sin gastos aún.</p>';
+
+        const allJars = [
+          "Ingresos y empleabilidad",
+          "Fondo de emergencia",
+          "Gastos personales",
+          "Formación y herramientas",
+          "Viajes",
+          "Proyecto Auto (Mendoza)",
+        ];
+        document.getElementById("jarsGrid").innerHTML = allJars
+          .map((j) => {
+            const total = state.transactions
+              .filter((t) => t.jar === j)
+              .reduce((a, b) => a + b.amount, 0);
+            return `<div class="glass-card p-4 flex items-center justify-between"><div><div class="text-xs font-semibold">${j}</div><div class="font-serif-ed text-xl font-bold mt-0.5">${formatARS(total)}</div></div><span class="w-3.5 h-3.5 rounded-full" style="background:${JAR_COLORS[j]};"></span></div>`;
+          })
+          .join("");
+
+        document.getElementById("transactionsList").innerHTML =
+          state.transactions
+            .map(
+              (t) => `
+        <div class="py-2.5 flex items-center justify-between gap-3">
+          <div class="min-w-0"><div class="font-medium truncate">${t.desc}</div><div class="text-[11px]" style="color: var(--text-muted);">${t.jar} • ${t.date}</div></div>
+          <span class="font-semibold shrink-0 ${t.type === "income" ? "text-emerald-700" : "text-rose-700"}">${t.type === "income" ? "+" : "-"}${formatARS(t.amount)}</span>
+        </div>`,
+            )
+            .join("");
+      }
+
+      // ============ CONFIGURACIÓN (10 TEMAS) ============
+      function renderThemes() {
+        document.getElementById("themesGrid").innerHTML = THEMES.map(
+          (t) => `
+        <button onclick="setTheme('${t.id}')" class="p-3 rounded-2xl border text-left transition ${state.theme === t.id ? "ring-2 ring-offset-2" : "opacity-85 hover:opacity-100"}" style="border-color:${state.theme === t.id ? t.main : "var(--card-border)"};">
+          <div class="h-10 rounded-xl flex overflow-hidden mb-2"><div class="w-1/3" style="background:${t.main};"></div><div class="w-2/3" style="background:${t.soft};"></div></div>
+          <div class="text-xs font-semibold">${t.name}</div>
+        </button>`,
+        ).join("");
+      }
+      function resetDemoData() {
+        localStorage.removeItem(STORAGE_KEY);
+        state = structuredClone(DEFAULT_STATE);
+        applyTheme();
+        backToIntro();
+        showToast("Datos restablecidos");
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        applyTheme();
+        updateChileCountdown();
+        setInterval(updateChileCountdown, 1000);
+        requestAnimationFrame(animatePlane);
+      });
+    </script>
+  </body>
+</html>
